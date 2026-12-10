@@ -1,0 +1,50 @@
+# Chelsea Squads · 1992/93 to today
+
+A small website for learning Chelsea FC history season by season:
+
+- **Squad**: the season's main formation, up to 3 players per position (first = usual starter) with squad numbers. Extra players go to the **Subs** list.
+- **Hover a name** (or tap it on a phone) to see the player's photo, nationality, position, appearances and goals.
+- **Click a name** for the player's full Chelsea profile across all seasons in the app.
+- **Season info**: manager(s), formation, league finish, cups, trophies, top scorer.
+- **Players**: searchable list of every player.
+- **Quiz**: 10 random questions built from the data (numbers, managers, positions, finishes, top scorers, photos).
+
+Plain HTML/CSS/JS, no build step. It also works if you open `index.html` directly from your computer.
+
+## Deploy on GitHub Pages
+
+1. Create a new repository on GitHub (for example `chelsea-squads`) and upload all files in this folder.
+2. In the repository: **Settings → Pages → Build and deployment → Source: Deploy from a branch**, branch `main`, folder `/ (root)`.
+3. After a minute the site is live at `https://<your-username>.github.io/chelsea-squads/`.
+
+## Add player photos
+
+Put one photo per player in `photos/`, named after the player's **id** in `data/players.js`, as **.jpg**:
+
+```
+photos/palmer.jpg
+photos/lampard.jpg
+photos/terry.jpg
+```
+
+- Portrait shape works best (about 3:4, face near the top), around 400×530 px.
+- If a file is missing, the app shows a silhouette with the shirt number.
+- For a different file name or format, add `photo: "palmer.png"` to that player in `data/players.js`.
+- If the site is public, use photos you are allowed to share (for example from Wikimedia Commons with a free licence).
+
+## Add a new season
+
+1. Copy one of the files in `data/seasons/` (for example `2004-05.js`) and rename it, e.g. `2005-06.js`.
+2. Edit it:
+   - `formation`: the formation of the manager who was in charge longest. Available: `4-4-2`, `4-3-3`, `4-2-3-1`, `3-4-2-1`, `3-4-3`, `3-5-2`, `4-1-4-1`, `4-3-1-2`, `4-4-1-1` (see `js/formations.js`).
+   - `lineup`: one list per slot of that formation (`GK`, `LB`, `LCB`…), ordered by appearances/starts. The first 3 appear on the pitch; the rest go to Subs.
+   - Each player: `{ p: "player-id", no: 8, apps: 58, gls: 19 }`. Optional: `captain: true`, `left: "Club he left for"`, `note: "On loan from …"`. Use `null` for unknown values.
+3. Add any new players to `data/players.js` (each player only once, ever).
+4. Add the season id to `data/manifest.js`.
+
+Open the browser console (F12) to see warnings such as a missing player id or a slot name that does not match the formation.
+
+## Notes on the data
+
+- 1992/93 had no fixed squad numbers (shirts 1–11 changed from match to match). The app shows the number each player wore most often; a dash means not verified yet.
+- 2026/27 is in progress: appearances as of 5 Dec 2026, goals not added yet.

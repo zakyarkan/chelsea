@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chelsea Squads · 1992 to today</title>
+  <meta name="description" content="Learn Chelsea FC history season by season: formations, squad numbers, players, managers and trophies since 1992/93." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/squad">
+      <span class="brand-mark">CFC</span>
+      <span class="brand-text">Chelsea Squads<small>1992/93 – today</small></span>
+    </a>
+    <nav class="tabs" aria-label="Main">
+      <a href="#/squad" data-tab="squad">Squad</a>
+      <a href="#/players" data-tab="players">Players</a>
+      <a href="#/quiz" data-tab="quiz">Quiz</a>
+    </nav>
+  </header>
+
+  <main id="app">
+    <!-- SQUAD VIEW -->
+    <section id="view-squad" class="view">
+      <div class="season-bar">
+        <button class="season-step" id="prevSeason" aria-label="Previous season">‹</button>
+        <label class="season-select">
+          <span class="sr-only">Season</span>
+          <select id="seasonSelect"></select>
+        </label>
+        <button class="season-step" id="nextSeason" aria-label="Next season">›</button>
+      </div>
+
+      <div class="squad-layout">
+        <div class="pitch-col">
+          <div class="pitch-title">
+            <h1>CHELSEA</h1>
+            <p id="pitchSubtitle">SQUAD DEPTH</p>
+          </div>
+          <div class="pitch" id="pitch">
+            <svg class="pitch-lines" viewBox="0 0 100 128" preserveAspectRatio="none" aria-hidden="true">
+              <rect x="3" y="3" width="94" height="122" />
+              <line x1="3" y1="64" x2="97" y2="64" />
+              <rect x="22" y="3" width="56" height="19" />
+              <rect x="36" y="3" width="28" height="7" />
+              <rect x="22" y="106" width="56" height="19" />
+              <rect x="36" y="118" width="28" height="7" />
+            </svg>
+            <div class="center-circle" aria-hidden="true"></div>
+            <div class="slots" id="slots"></div>
+          </div>
+          <p class="hint" id="pitchHint"></p>
+        </div>
+
+        <aside class="side-col">
+          <div class="card" id="seasonInfo"></div>
+          <div class="card subs-card" id="subsCard">
+            <h2 class="card-title">Subs</h2>
+            <div id="subsList"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PLAYERS VIEW -->
+    <section id="view-players" class="view" hidden>
+      <div class="page-head">
+        <h1>All players</h1>
+        <p>Every player in the app, across all seasons. Tap one to see his Chelsea story.</p>
+      </div>
+      <div class="filters">
+        <input type="search" id="playerSearch" placeholder="Search a player…" autocomplete="off" />
+        <select id="posFilter">
+          <option value="">All positions</option>
+          <option value="GK">Goalkeepers</option>
+          <option value="DF">Defenders</option>
+          <option value="MF">Midfielders</option>
+          <option value="FW">Forwards</option>
+        </select>
+      </div>
+      <div class="player-grid" id="playerGrid"></div>
+    </section>
+
+    <!-- QUIZ VIEW -->
+    <section id="view-quiz" class="view" hidden>
+      <div class="page-head">
+        <h1>Blues Quiz</h1>
+        <p>10 questions drawn from the seasons in the app. The more seasons are added, the harder it gets.</p>
+      </div>
+      <div class="card quiz-card" id="quiz"></div>
+    </section>
+  </main>
+
+  <!-- Floating player card (hover / tap) -->
+  <div class="pcard" id="pcard" hidden></div>
+
+  <!-- Player profile modal -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" data-close aria-label="Close">×</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    Fan-made learning project. Data compiled from public season records; corrections welcome.
+  </footer>
+
+  <script src="js/registry.js"></script>
+  <script src="js/formations.js"></script>
+  <script src="data/manifest.js"></script>
+  <script src="data/players.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
