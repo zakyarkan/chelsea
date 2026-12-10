@@ -21,9 +21,9 @@ CFC.addSeason({
   // Ordered by starts this season (first = usual starter).
   lineup: {
     GK: [
-      { p: "martinez-e", no: 1, apps: 10, gls: null },
+      { p: "martinez-e", no: 1, apps: 10, gls: null, joined: { type: "signed", from: "Aston Villa", fee: "£7.5m", date: "30 Aug 2026" } },
       { p: "penders", no: 39, apps: 7, gls: null },
-      { p: "sanchez-r", no: 1, apps: 1, gls: null, left: "Loan" },
+      { p: "sanchez-r", no: 1, apps: 1, gls: null, left: { type: "loan", to: "Como", until: "end of 2026/27", date: "1 Sep 2026" } },
       { p: "sharman-lowe", no: 28, apps: 0, gls: null },
       { p: "slonina", no: 44, apps: 0, gls: null },
     ],
@@ -57,7 +57,7 @@ CFC.addSeason({
       { p: "caicedo", no: 25, apps: 11, gls: null },
       { p: "barco", no: 4, apps: 9, gls: null },
       { p: "watson-r", no: 31, apps: null, gls: null },
-      { p: "fernandez-e", no: 8, apps: 1, gls: null, left: "Manchester City" },
+      { p: "fernandez-e", no: 8, apps: 1, gls: null, left: { type: "sold", to: "Manchester City", fee: "£125m (joint British record)", date: "1 Sep 2026" } },
     ],
     LAM: [
       { p: "rogers-m", no: 17, apps: 17, gls: null },

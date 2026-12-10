@@ -38,7 +38,7 @@ photos/terry.jpg
 2. Edit it:
    - `formation`: the formation of the manager who was in charge longest. Available: `4-4-2`, `4-3-3`, `4-2-3-1`, `3-4-2-1`, `3-4-3`, `3-5-2`, `4-1-4-1`, `4-3-1-2`, `4-4-1-1` (see `js/formations.js`).
    - `lineup`: one list per slot of that formation (`GK`, `LB`, `LCB`…), ordered by appearances/starts. The first 3 appear on the pitch; the rest go to Subs.
-   - Each player: `{ p: "player-id", no: 8, apps: 58, gls: 19 }`. Optional: `captain: true`, `left: "Club he left for"`, `note: "On loan from …"`. Use `null` for unknown values.
+   - Each player: `{ p: "player-id", no: 8, apps: 58, gls: 19 }`. Optional: `captain: true`, `joined: { type: "signed" | "loan" | "returned", from, fee, date, until }`, `left: { type: "sold" | "loan" | "free" | "released", to, fee, date, until }`, `back: true`. Use `null` for unknown values.
 3. Add any new players to `data/players.js` (each player only once, ever).
 4. Add the season id to `data/manifest.js`.
 
@@ -46,5 +46,10 @@ Open the browser console (F12) to see warnings such as a missing player id or a 
 
 ## Notes on the data
 
-- 1992/93 had no fixed squad numbers (shirts 1–11 changed from match to match). The app shows the number each player wore most often; a dash means not verified yet.
+- All seasons from 1992/93 to 2026/27 are included.
+- Appearances include substitute appearances, all competitions. Within a position, players are ordered by starts (first = usual starter). From 2021/22 the 2025 Club World Cup is counted in 2024/25.
+- The formation is the main shape of the manager who was in charge for most of the season.
+- Mid-season moves are recorded with `joined` / `left` (club, date, fee or loan period). `back: true` marks a player who went on a short loan and came back in the same season.
+- 1992/93 had no fixed squad numbers (shirts 1–11 changed from match to match). The app shows the number a player wore most often where it is known; a dash means not verified yet.
 - 2026/27 is in progress: appearances as of 5 Dec 2026, goals not added yet.
+- Main sources: the Chelsea season pages on Wikipedia, the season summaries on bounder.friardale.co.uk, and chelseafc.com season reviews.

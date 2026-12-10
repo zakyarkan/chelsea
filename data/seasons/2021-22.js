@@ -43,7 +43,7 @@ CFC.addSeason({
     LWB: [
       { p: "alonso-m", no: 3, apps: 46, gls: 5 },
       { p: "chilwell", no: 21, apps: 13, gls: 3 },
-      { p: "kenedy", no: 23, apps: 3, gls: 0, left: { type: "loan", to: "Flamengo", date: "18 Aug 2021", until: "13 Jan 2022 (recalled)" } },
+      { p: "kenedy", back: true, no: 23, apps: 3, gls: 0, left: { type: "loan", to: "Flamengo", date: "18 Aug 2021", until: "13 Jan 2022 (recalled)" } },
       { p: "hall-l", no: null, apps: 1, gls: 0 },
       { p: "emerson", no: 33, apps: 1, gls: 0, left: { type: "loan", to: "Lyon", date: "19 Aug 2021", until: "end of season" } },
     ],

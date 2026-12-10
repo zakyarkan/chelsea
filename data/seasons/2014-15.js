@@ -34,7 +34,7 @@ CFC.addSeason({
     LB: [
       { p: "azpilicueta", no: 28, apps: 40, gls: 0 },
       { p: "filipe-luis", no: 3, apps: 26, gls: 1 },
-      { p: "ake", no: 6, apps: 5, gls: 0, left: { type: "loan", to: "Reading", date: "25 Mar 2015", until: "22 Apr 2015" } },
+      { p: "ake", back: true, no: 6, apps: 5, gls: 0, left: { type: "loan", to: "Reading", date: "25 Mar 2015", until: "22 Apr 2015" } },
     ],
     LDM: [
       { p: "matic", no: 21, apps: 49, gls: 3 },

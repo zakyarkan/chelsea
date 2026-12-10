@@ -38,7 +38,7 @@ CFC.addSeason({
     ],
     LWB: [
       { p: "alonso-m", no: 3, apps: 35, gls: 6, joined: { type: "signed", from: "Fiorentina", date: "31 Aug 2016" } },
-      { p: "kenedy", no: 16, apps: 2, gls: 0, left: { type: "loan", to: "Watford", date: "30 Aug 2016", until: "12 Dec 2016 (recalled)" } },
+      { p: "kenedy", back: true, no: 16, apps: 2, gls: 0, left: { type: "loan", to: "Watford", date: "30 Aug 2016", until: "12 Dec 2016 (recalled)" } },
     ],
     RWB: [
       { p: "moses", no: 15, apps: 40, gls: 4 },

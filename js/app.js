@@ -44,7 +44,8 @@
   const pick = (a) => a[Math.floor(Math.random() * a.length)];
   const ordinal = (n) => { const s = ["th", "st", "nd", "rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); };
   const fmt = (v) => (v === null || v === undefined ? "–" : v);
-  // Mid-season moves. "left"/"joined" can be a plain string or an object:
+  // Mid-season moves. "left"/"joined" can be a plain string or an object.
+  // Add back: true when a player left on a short loan and returned during the same season.
   // left:   { type: "sold" | "loan" | "free" | "released" | "retired", to, fee, date, until }
   // joined: { type: "signed" | "loan" | "returned", from, fee, date, until }
   function leftText(m) {
@@ -217,7 +218,7 @@
       const starter = shown[0];
       const names = shown.map((e, i) => {
         const pl = player(e.p);
-        const cls = ["pname", i === 0 ? "starter" : "backup", e.left ? "left" : ""].join(" ");
+        const cls = ["pname", i === 0 ? "starter" : "backup", e.left && !e.back ? "left" : ""].join(" ");
         return `<li><span class="${cls}" data-p="${esc(e.p)}" tabindex="0" role="button"><span class="no${e.no == null ? " unk" : ""}">${fmt(e.no)}</span>${esc(pl.short)}</span></li>`;
       }).join("");
       const extra = list.length > MAX_PER_SLOT ? `<span class="more-tag">+${list.length - MAX_PER_SLOT} in subs</span>` : "";

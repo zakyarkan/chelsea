@@ -62,7 +62,7 @@ CFC.addSeason({
     ],
     CAM: [
       { p: "oscar", no: 11, apps: 64, gls: 12 },
-      { p: "benayoun", no: 30, apps: 13, gls: 0, left: { type: "loan", to: "West Ham United", date: "31 Aug 2012", until: "3 Jan 2013 (then returned)" } },
+      { p: "benayoun", back: true, no: 30, apps: 13, gls: 0, left: { type: "loan", to: "West Ham United", date: "31 Aug 2012", until: "3 Jan 2013 (then returned)" } },
       { p: "piazon", no: 35, apps: 3, gls: 0 },
     ],
     RAM: [{ p: "mata", no: 10, apps: 64, gls: 20 }],

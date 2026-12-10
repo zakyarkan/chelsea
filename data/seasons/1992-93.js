@@ -21,6 +21,7 @@ CFC.addSeason({
   notes: [
     "The first season of the new FA Premier League.",
     "Porterfield was sacked in February; David Webb took over until the end of the season.",
+    "Graeme Le Saux was sold to Blackburn in March, with Steve Livingstone moving the other way.",
   ],
   // Players per slot, ordered by appearances (first = usual starter).
   // If a slot has more than 3 players, the extras appear in the "Subs" list.
@@ -28,13 +29,13 @@ CFC.addSeason({
     GK: [
       { p: "hitchcock", no: 1, apps: 27, gls: 0 },
       { p: "beasant", no: 1, apps: 17, gls: 0 },
-      { p: "kharine", no: 1, apps: 5, gls: 0 },
-      { p: "peyton", no: null, apps: 1, gls: 0, note: "On loan from Everton" },
+      { p: "kharine", no: 1, apps: 5, gls: 0, joined: { type: "signed", from: "CSKA Moscow", fee: "£400k", date: "22 Dec 1992" } },
+      { p: "peyton", no: null, apps: 1, gls: 0, joined: { type: "loan", from: "Everton" } },
     ],
     RB: [
       { p: "hall-g", no: null, apps: 41, gls: 2 },
       { p: "clarke-s", no: null, apps: 22, gls: 0 },
-      { p: "barness", no: null, apps: 2, gls: 0 },
+      { p: "barness", no: null, apps: 2, gls: 0, joined: { type: "signed", from: "Charlton Athletic", fee: "£350k", date: "8 Sep 1992" } },
     ],
     RCB: [
       { p: "sinclair", no: null, apps: 39, gls: 1 },
@@ -47,21 +48,21 @@ CFC.addSeason({
     ],
     LB: [
       { p: "donaghy", no: null, apps: 46, gls: 2 },
-      { p: "le-saux", no: null, apps: 19, gls: 0, left: "Blackburn Rovers" },
+      { p: "le-saux", no: null, apps: 19, gls: 0, left: { type: "sold", to: "Blackburn Rovers", fee: "£700k", date: "25 Mar 1993" } },
       { p: "myers", no: null, apps: 4, gls: 0 },
     ],
     RM: [
       { p: "stuart", no: null, apps: 46, gls: 10 },
-      { p: "hopkin", no: null, apps: 4, gls: 0 },
+      { p: "hopkin", no: null, apps: 4, gls: 0, joined: { type: "signed", from: "Morton", fee: "£300k", date: "25 Sep 1992" } },
     ],
     RCM: [
       { p: "newton", no: null, apps: 41, gls: 6 },
-      { p: "jones-v", no: null, apps: 7, gls: 1, left: "Wimbledon" },
+      { p: "jones-v", no: null, apps: 7, gls: 1, left: { type: "sold", to: "Wimbledon", fee: "£700k", date: "10 Sep 1992" } },
       { p: "burley", no: null, apps: 4, gls: 0 },
     ],
     LCM: [
       { p: "townsend", no: 4, apps: 48, gls: 7 },
-      { p: "spackman", no: null, apps: 8, gls: 0 },
+      { p: "spackman", no: null, apps: 8, gls: 0, joined: { type: "signed", from: "Rangers", fee: "£485k", date: "8 Sep 1992" } },
       { p: "matthew", no: null, apps: 4, gls: 0 },
     ],
     LM: [
@@ -69,15 +70,15 @@ CFC.addSeason({
       { p: "barnard", no: 7, apps: 14, gls: 1 },
     ],
     RS: [
-      { p: "harford", no: null, apps: 34, gls: 11 },
+      { p: "harford", no: null, apps: 34, gls: 11, left: { type: "sold", to: "Sunderland", fee: "£250k", date: "18 Mar 1993" } },
       { p: "cascarino", no: null, apps: 9, gls: 2 },
-      { p: "allon", no: null, apps: 3, gls: 0, left: "Brentford" },
+      { p: "allon", no: null, apps: 3, gls: 0, left: { type: "sold", to: "Brentford", fee: "£275k", date: "19 Nov 1992" } },
     ],
     LS: [
       { p: "fleck", no: null, apps: 38, gls: 3 },
       { p: "spencer", no: 8, apps: 26, gls: 7 },
       { p: "shipperley", no: null, apps: 3, gls: 1 },
-      { p: "livingstone", no: null, apps: 1, gls: 0 },
+      { p: "livingstone", no: null, apps: 1, gls: 0, joined: { type: "signed", from: "Blackburn Rovers", fee: "£350k", date: "23 Mar 1993" } },
     ],
   },
 });

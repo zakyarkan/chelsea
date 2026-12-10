@@ -44,7 +44,7 @@ CFC.addSeason({
     LB: [
       { p: "cole-a", no: 3, apps: 35, gls: 4 },
       { p: "zhirkov", no: 18, apps: 27, gls: 0 },
-      { p: "van-aanholt", no: 52, apps: 2, gls: 0, left: { type: "loan", to: "Coventry City, then Newcastle United", date: "Aug 2009", until: "28 Feb 2010" } },
+      { p: "van-aanholt", back: true, no: 52, apps: 2, gls: 0, left: { type: "loan", to: "Coventry City, then Newcastle United", date: "Aug 2009", until: "28 Feb 2010" } },
     ],
     DM: [
       { p: "mikel", no: 12, apps: 35, gls: 0 },

@@ -37,7 +37,7 @@ CFC.addSeason({
     RCB: [
       { p: "alex", no: 33, apps: 41, gls: 4 },
       { p: "carvalho", no: 6, apps: 18, gls: 1 },
-      { p: "mancienne", no: 42, apps: 6, gls: 0, left: { type: "loan", to: "Wolverhampton Wanderers", date: "27 Oct 2008", until: "29 Dec 2008" } },
+      { p: "mancienne", back: true, no: 42, apps: 6, gls: 0, left: { type: "loan", to: "Wolverhampton Wanderers", date: "27 Oct 2008", until: "29 Dec 2008" } },
     ],
     LCB: [
       { p: "terry", no: 26, apps: 51, gls: 3, captain: true },
@@ -68,7 +68,7 @@ CFC.addSeason({
     LW: [
       { p: "malouda", no: 15, apps: 47, gls: 9 },
       { p: "stoch", no: 43, apps: 5, gls: 0 },
-      { p: "sinclair-s", no: 16, apps: 4, gls: 0, left: { type: "loan", to: "Birmingham City", date: "6 Jan 2009", until: "3 Feb 2009" } },
+      { p: "sinclair-s", back: true, no: 16, apps: 4, gls: 0, left: { type: "loan", to: "Birmingham City", date: "6 Jan 2009", until: "3 Feb 2009" } },
     ],
     ST: [
       { p: "anelka", no: 39, apps: 54, gls: 25 },

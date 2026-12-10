@@ -394,4 +394,10 @@ CFC.addPlayers({
   "ampah": { name: "Ato Ampah", short: "Ampah", nat: "ENG", pos: "DF" },
   "sarr-mamadou": { name: "Mamadou Sarr", short: "M. Sarr", nat: "FRA", pos: "DF" },
   "dyer": { name: "Kiano Dyer", short: "Dyer", nat: "ENG", pos: "MF" },
+
+  // ---------- 2025/26 ----------
+  "garnacho": { name: "Alejandro Garnacho", short: "Garnacho", nat: "ARG", pos: "FW" },
+  "buonanotte": { name: "Facundo Buonanotte", short: "Buonanotte", nat: "ARG", pos: "MF" },
+  "derry": { name: "Jesse Derry", short: "Derry", nat: "ENG", pos: "FW" },
+  "kavuma-mcqueen": { name: "Ryan Kavuma-McQueen", short: "Kavuma-McQueen", nat: "ENG", pos: "FW" },
 });
