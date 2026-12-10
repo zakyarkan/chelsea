@@ -302,7 +302,7 @@
       <div class="photo"><span class="big-no">${e.no ?? ""}</span></div>
       <div class="meta">
         <div class="nm">${esc(pl.name)}</div>
-        <div class="sub">${flag} ${esc(natName)} · ${esc(ROLE_NAME[e.role] || e.role)}</div>
+        <div class="sub">${flag ? `<span class="flag">${flag}</span>` : ""} ${esc(natName)} · ${esc(ROLE_NAME[e.role] || e.role)}</div>
         <div class="stats">
           <div class="stat"><b>${fmt(e.apps)}</b><span>Apps</span></div>
           <div class="stat"><b>${fmt(e.gls)}</b><span>Goals</span></div>
@@ -390,7 +390,7 @@
         <div class="profile-photo"></div>
         <div>
           <h2 id="modalTitle">${esc(pl.name)}</h2>
-          <p>${flag} ${esc(natName)} · ${esc(POS_NAME[pl.pos] || pl.pos)}${numbers.length ? ` · No. ${numbers.join(", ")}` : ""}</p>
+          <p>${flag ? `<span class="flag">${flag}</span>` : ""} ${esc(natName)} · ${esc(POS_NAME[pl.pos] || pl.pos)}${numbers.length ? ` · No. ${numbers.join(", ")}` : ""}</p>
           <p>${esc(span)}</p>
           <div class="profile-totals">
             <div class="stat"><b>${list.length}</b><span>Seasons*</span></div>

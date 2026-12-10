@@ -51,3 +51,7 @@ Open the browser console (F12) to see warnings such as a missing player id or a 
 - 1992/93 had no fixed squad numbers (shirts 1–11 changed from match to match). The app shows the number a player wore most often where it is known; a dash means not verified yet.
 - 2026/27 is in progress: appearances as of 5 Dec 2026, goals not added yet.
 - Main sources: the Chelsea season pages on Wikipedia, the season summaries on bounder.friardale.co.uk, and chelseafc.com season reviews.
+
+## Credits
+
+Flag emojis use the Twemoji Country Flags font (`fonts/`), from [country-flag-emoji-polyfill](https://github.com/talkjs/country-flag-emoji-polyfill) (MIT), based on [Twemoji](https://github.com/twitter/twemoji) graphics (CC-BY 4.0).

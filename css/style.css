@@ -1,3 +1,13 @@
+/* Flag emojis: Twemoji Country Flags (fonts/), so flags also show on Windows, which has no flag emojis.
+   unicode-range limits the font to flag characters; all other text uses the normal fonts. */
+@font-face {
+  font-family: "Twemoji Country Flags";
+  unicode-range: U+1F1E6-1F1FF, U+1F3F4, U+E0062-E0063, U+E0065, U+E0067, U+E006C, U+E006E, U+E0073-E0074, U+E0077, U+E007F;
+  src: url("../fonts/TwemojiCountryFlags.woff2") format("woff2");
+  font-display: swap;
+}
+.flag { font-family: "Twemoji Country Flags", "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; font-size: 1.15em; line-height: 1; vertical-align: -0.1em; margin-right: 2px; }
+
 :root {
   --navy-900: #020c2b;
   --navy-800: #061a4d;
@@ -14,8 +24,8 @@
   --red: #e2564f;
   --green: #3ccf7a;
   --radius: 14px;
-  --font-head: "Oswald", "Arial Narrow", Impact, sans-serif;
-  --font-body: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  --font-head: "Twemoji Country Flags", "Oswald", "Arial Narrow", Impact, sans-serif;
+  --font-body: "Twemoji Country Flags", "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
 }
 
 * { box-sizing: border-box; }
