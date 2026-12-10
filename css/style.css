@@ -319,3 +319,9 @@ html { background: var(--navy-900); }
   .slot { width: 30%; }
   .center-circle { width: 26%; }
 }
+.chip.in { background: rgba(60, 207, 122, .2); color: #b9f3cf; }
+.pcard .flags .chip { white-space: normal; line-height: 1.35; border-radius: 8px; }
+.move { font-size: 12px; margin-top: 3px; line-height: 1.35; }
+.move.in { color: #9ee8bd; }
+.move.out { color: #ffb7b3; }
+.subs-item .mv { display: block; font-size: 11.5px; font-weight: 500; color: #ffb7b3; }

@@ -11,14 +11,19 @@
     GER: ["Germany", "🇩🇪"], NGA: ["Nigeria", "🇳🇬"], CMR: ["Cameroon", "🇨🇲"], NED: ["Netherlands", "🇳🇱"],
     CIV: ["Ivory Coast", "🇨🇮"], ISL: ["Iceland", "🇮🇸"], SCG: ["Serbia and Montenegro", "🇷🇸"], FIN: ["Finland", "🇫🇮"],
     ROU: ["Romania", "🇷🇴"], ARG: ["Argentina", "🇦🇷"], BEL: ["Belgium", "🇧🇪"], ESP: ["Spain", "🇪🇸"],
-    USA: ["United States", "🇺🇸"], ECU: ["Ecuador", "🇪🇨"], BRA: ["Brazil", "🇧🇷"], NED2: ["Netherlands", "🇳🇱"],
+    USA: ["United States", "🇺🇸"], ECU: ["Ecuador", "🇪🇨"], BRA: ["Brazil", "🇧🇷"],
     URU: ["Uruguay", "🇺🇾"], SEN: ["Senegal", "🇸🇳"], GHA: ["Ghana", "🇬🇭"], DEN: ["Denmark", "🇩🇰"],
     SRB: ["Serbia", "🇷🇸"], CRO: ["Croatia", "🇭🇷"], SUI: ["Switzerland", "🇨🇭"], AUS: ["Australia", "🇦🇺"],
     UKR: ["Ukraine", "🇺🇦"], MAR: ["Morocco", "🇲🇦"], COL: ["Colombia", "🇨🇴"], MLI: ["Mali", "🇲🇱"],
     GRE: ["Greece", "🇬🇷"], TUR: ["Turkey", "🇹🇷"], KOR: ["South Korea", "🇰🇷"], JPN: ["Japan", "🇯🇵"],
     ISR: ["Israel", "🇮🇱"], BUL: ["Bulgaria", "🇧🇬"], SVK: ["Slovakia", "🇸🇰"], POL: ["Poland", "🇵🇱"],
     AUT: ["Austria", "🇦🇹"], SWE: ["Sweden", "🇸🇪"], CHI: ["Chile", "🇨🇱"], PER: ["Peru", "🇵🇪"],
-    ALG: ["Algeria", "🇩🇿"], CAN: ["Canada", "🇨🇦"], NZL: ["New Zealand", "🇳🇿"], TRI: ["Trinidad and Tobago", "🇹🇹"],
+    RSA: ["South Africa", "🇿🇦"], GEO: ["Georgia", "🇬🇪"], SVN: ["Slovenia", "🇸🇮"], NGR: ["Nigeria", "🇳🇬"],
+    CRC: ["Costa Rica", "🇨🇷"], PAR: ["Paraguay", "🇵🇾"], EGY: ["Egypt", "🇪🇬"], GAB: ["Gabon", "🇬🇦"],
+    BIH: ["Bosnia and Herzegovina", "🇧🇦"], SLE: ["Sierra Leone", "🇸🇱"], ZAM: ["Zambia", "🇿🇲"], HUN: ["Hungary", "🇭🇺"],
+    ALG: ["Algeria", "🇩🇿"], LBR: ["Liberia", "🇱🇷"], TOG: ["Togo", "🇹🇬"], ANG: ["Angola", "🇦🇴"],
+    MNE: ["Montenegro", "🇲🇪"], KSA: ["Saudi Arabia", "🇸🇦"], IRN: ["Iran", "🇮🇷"], BUR: ["Burkina Faso", "🇧🇫"], CPV: ["Cape Verde", "🇨🇻"],
+    GUI: ["Guinea", "🇬🇳"], COD: ["DR Congo", "🇨🇩"], CAN: ["Canada", "🇨🇦"], NZL: ["New Zealand", "🇳🇿"], TRI: ["Trinidad and Tobago", "🇹🇹"],
   };
   const POS_NAME = { GK: "Goalkeeper", DF: "Defender", MF: "Midfielder", FW: "Forward" };
   const ROLE_NAME = {
@@ -39,6 +44,28 @@
   const pick = (a) => a[Math.floor(Math.random() * a.length)];
   const ordinal = (n) => { const s = ["th", "st", "nd", "rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); };
   const fmt = (v) => (v === null || v === undefined ? "–" : v);
+  // Mid-season moves. "left"/"joined" can be a plain string or an object:
+  // left:   { type: "sold" | "loan" | "free" | "released" | "retired", to, fee, date, until }
+  // joined: { type: "signed" | "loan" | "youth", from, fee, date, until }
+  function leftText(m) {
+    if (!m) return "";
+    if (typeof m === "string") return `Left: ${m}`;
+    const d = m.date ? ` · ${m.date}` : "";
+    switch (m.type) {
+      case "loan": return `Loaned to ${m.to}${m.until ? ` until ${m.until}` : ""}${m.date ? ` · from ${m.date}` : ""}`;
+      case "free": return `Free transfer to ${m.to}${d}`;
+      case "released": return `Released${m.to ? ` · joined ${m.to}` : ""}${d}`;
+      case "retired": return `Retired${d}`;
+      default: return `Sold to ${m.to}${m.fee ? ` · ${m.fee}` : ""}${d}`;
+    }
+  }
+  function joinedText(m) {
+    if (!m) return "";
+    if (typeof m === "string") return `Joined: ${m}`;
+    const d = m.date ? ` · ${m.date}` : "";
+    if (m.type === "loan") return `On loan from ${m.from}${m.until ? ` until ${m.until}` : ""}${d}`;
+    return `Joined from ${m.from}${m.fee ? ` · ${m.fee}` : ""}${d}`;
+  }
   const nation = (code) => NATIONS[code] || [code || "Unknown", ""];
   const player = (id) => CFC.players[id] || { name: id, short: id, nat: "", pos: "" };
 
@@ -212,7 +239,7 @@
       ? `<div class="trophy-list">${s.trophies.map((t) => `<span class="trophy">🏆 ${esc(t)}</span>`).join("")}</div>`
       : `<p class="no-trophy">${s.inProgress ? "No trophies yet this season." : "No major trophies this season."}</p>`;
     const cups = s.cups.map((c) => `<div class="info-row"><span class="k">${esc(c.name)}</span><span class="v">${esc(c.result)}</span></div>`).join("");
-    const ts = s.topScorer ? `<div class="info-row"><span class="k">Top scorer</span><span class="v"><span class="pname-link" data-p="${esc(s.topScorer.p)}">${esc(player(s.topScorer.p).name)}</span><small>${s.topScorer.goals} goals, all comps</small></span></div>` : "";
+    const ts = s.topScorer ? `<div class="info-row"><span class="k">Top scorer</span><span class="v"><span class="pname-link" data-p="${esc(s.topScorer.p)}">${esc(player(s.topScorer.p).name)}</span><small>${s.topScorer.goals} goals, all comps${s.topScorer.note ? ` · ${esc(s.topScorer.note)}` : ""}</small></span></div>` : "";
     $("#seasonInfo").innerHTML = `
       <h2 class="card-title">Season ${esc(s.label)}${s.inProgress ? '<span class="badge-live">LIVE</span>' : ""}</h2>
       ${trophies}
@@ -234,8 +261,8 @@
     box.innerHTML = Object.entries(groups).map(([role, list]) => `
       <div class="subs-group"><h3>${esc(ROLE_NAME[role] || role)}</h3>
         ${list.map((e) => `<button class="subs-item" data-p="${esc(e.p)}">
-          <span class="no">${fmt(e.no)}</span><span class="nm">${esc(player(e.p).name)}</span>
-          <span class="tag">${e.left ? "left · " : ""}${fmt(e.apps)} apps</span></button>`).join("")}
+          <span class="no">${fmt(e.no)}</span><span class="nm">${esc(player(e.p).name)}${e.left ? `<small class="mv">${esc(leftText(e.left))}</small>` : ""}</span>
+          <span class="tag">${fmt(e.apps)} apps</span></button>`).join("")}
       </div>`).join("");
   }
 
@@ -253,7 +280,8 @@
     const [natName, flag] = nation(pl.nat);
     const chips = [
       e.captain ? `<span class="chip cap">Captain</span>` : "",
-      e.left ? `<span class="chip out">Left: ${esc(e.left)}</span>` : "",
+      e.joined ? `<span class="chip in">${esc(joinedText(e.joined))}</span>` : "",
+      e.left ? `<span class="chip out">${esc(leftText(e.left))}</span>` : "",
       e.note ? `<span class="chip">${esc(e.note)}</span>` : "",
     ].join("");
     card.innerHTML = `
@@ -361,7 +389,7 @@
         <table class="seasons">
           <thead><tr><th>Season</th><th>No.</th><th>Position</th><th>Apps</th><th>Goals</th></tr></thead>
           <tbody>${list.map((c) => `<tr class="clickable" data-season="${c.season}">
-              <td>${seasonLabelFromId(c.season)}${c.captain ? " ©" : ""}${c.left ? ` <span class="chip out">left</span>` : ""}</td>
+              <td>${seasonLabelFromId(c.season)}${c.captain ? " ©" : ""}${c.joined ? `<div class="move in">↘ ${esc(joinedText(c.joined))}</div>` : ""}${c.left ? `<div class="move out">↗ ${esc(leftText(c.left))}</div>` : ""}</td>
               <td class="num">${fmt(c.no)}</td><td>${esc(ROLE_NAME[c.role] || c.role)}</td>
               <td>${fmt(c.apps)}</td><td>${fmt(c.gls)}</td></tr>`).join("")}</tbody>
         </table>
