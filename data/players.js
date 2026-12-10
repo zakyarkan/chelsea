@@ -279,4 +279,23 @@ CFC.addPlayers({
   "christensen": { name: "Andreas Christensen", short: "Christensen", nat: "DEN", pos: "DF" },
   "brown-i": { name: "Isaiah Brown", short: "Brown", nat: "ENG", pos: "FW" },
   "solanke": { name: "Dominic Solanke", short: "Solanke", nat: "ENG", pos: "FW" },
+
+  // ---------- 2015/16 – 2016/17 ----------
+  "begovic": { name: "Asmir Begović", short: "Begović", nat: "BIH", pos: "GK" },
+  "pedro": { name: "Pedro", short: "Pedro", nat: "ESP", pos: "FW" },
+  "rahman": { name: "Baba Rahman", short: "Rahman", nat: "GHA", pos: "DF" },
+  "kenedy": { name: "Kenedy", short: "Kenedy", nat: "BRA", pos: "MF" },
+  "traore-b": { name: "Bertrand Traoré", short: "Traoré", nat: "BUR", pos: "FW" },
+  "falcao": { name: "Radamel Falcao", short: "Falcao", nat: "COL", pos: "FW" },
+  "pato": { name: "Alexandre Pato", short: "Pato", nat: "BRA", pos: "FW" },
+  "miazga": { name: "Matt Miazga", short: "Miazga", nat: "USA", pos: "DF" },
+  "abraham": { name: "Tammy Abraham", short: "Abraham", nat: "ENG", pos: "FW" },
+  "tomori": { name: "Fikayo Tomori", short: "Tomori", nat: "ENG", pos: "DF" },
+  "clarke-salter": { name: "Jake Clarke-Salter", short: "Clarke-Salter", nat: "ENG", pos: "DF" },
+  "djilobodji": { name: "Papy Djilobodji", short: "Djilobodji", nat: "SEN", pos: "DF" },
+  "kante": { name: "N'Golo Kanté", short: "Kanté", nat: "FRA", pos: "MF" },
+  "alonso-m": { name: "Marcos Alonso", short: "Alonso", nat: "ESP", pos: "DF" },
+  "batshuayi": { name: "Michy Batshuayi", short: "Batshuayi", nat: "BEL", pos: "FW" },
+  "chalobah": { name: "Nathaniel Chalobah", short: "Chalobah", nat: "ENG", pos: "MF" },
+  "aina": { name: "Ola Aina", short: "Aina", nat: "NGA", pos: "DF" },
 });

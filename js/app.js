@@ -46,7 +46,7 @@
   const fmt = (v) => (v === null || v === undefined ? "–" : v);
   // Mid-season moves. "left"/"joined" can be a plain string or an object:
   // left:   { type: "sold" | "loan" | "free" | "released" | "retired", to, fee, date, until }
-  // joined: { type: "signed" | "loan" | "youth", from, fee, date, until }
+  // joined: { type: "signed" | "loan" | "returned", from, fee, date, until }
   function leftText(m) {
     if (!m) return "";
     if (typeof m === "string") return `Left: ${m}`;
@@ -64,6 +64,7 @@
     if (typeof m === "string") return `Joined: ${m}`;
     const d = m.date ? ` · ${m.date}` : "";
     if (m.type === "loan") return `On loan from ${m.from}${m.until ? ` until ${m.until}` : ""}${d}`;
+    if (m.type === "returned") return `Back from loan at ${m.from}${d}`;
     return `Joined from ${m.from}${m.fee ? ` · ${m.fee}` : ""}${d}`;
   }
   const nation = (code) => NATIONS[code] || [code || "Unknown", ""];
