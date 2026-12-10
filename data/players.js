@@ -207,4 +207,21 @@ CFC.addPlayers({
   "sinclair-s": { name: "Scott Sinclair", short: "S. Sinclair", nat: "ENG", pos: "FW" },
   "woods-m": { name: "Michael Woods", short: "Woods", nat: "ENG", pos: "MF" },
   "hutchinson": { name: "Sam Hutchinson", short: "Hutchinson", nat: "ENG", pos: "DF" },
+
+  // ---------- 2007/08 – 2008/09 ----------
+  "alex": { name: "Alex", short: "Alex", nat: "BRA", pos: "DF" },
+  "belletti": { name: "Juliano Belletti", short: "Belletti", nat: "BRA", pos: "DF" },
+  "malouda": { name: "Florent Malouda", short: "Malouda", nat: "FRA", pos: "MF" },
+  "pizarro": { name: "Claudio Pizarro", short: "Pizarro", nat: "PER", pos: "FW" },
+  "sidwell": { name: "Steve Sidwell", short: "Sidwell", nat: "ENG", pos: "MF" },
+  "anelka": { name: "Nicolas Anelka", short: "Anelka", nat: "FRA", pos: "FW" },
+  "ben-haim": { name: "Tal Ben Haim", short: "Ben Haim", nat: "ISR", pos: "DF" },
+  "ivanovic": { name: "Branislav Ivanović", short: "Ivanović", nat: "SRB", pos: "DF" },
+  "bosingwa": { name: "José Bosingwa", short: "Bosingwa", nat: "POR", pos: "DF" },
+  "deco": { name: "Deco", short: "Deco", nat: "POR", pos: "MF" },
+  "di-santo": { name: "Franco Di Santo", short: "Di Santo", nat: "ARG", pos: "FW" },
+  "mancienne": { name: "Michael Mancienne", short: "Mancienne", nat: "ENG", pos: "DF" },
+  "stoch": { name: "Miroslav Stoch", short: "Stoch", nat: "SVK", pos: "MF" },
+  "quaresma": { name: "Ricardo Quaresma", short: "Quaresma", nat: "POR", pos: "MF" },
+  "mineiro": { name: "Mineiro", short: "Mineiro", nat: "BRA", pos: "MF" },
 });
