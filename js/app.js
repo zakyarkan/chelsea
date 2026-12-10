@@ -109,10 +109,11 @@
 
   // ---------- photos ----------
   const photoCache = {}; // id -> url | null
+  const PHOTO_EXTS = ["webp", "jpg", "png", "jpeg"];
   function photoUrls(id) {
     const custom = player(id).photo;
-    // One request per player: photos/<id>.jpg. Use the "photo" field in players.js for another file name.
-    return custom ? [`photos/${custom}`] : [`photos/${id}.jpg`];
+    // Tries photos/<id>.webp, then .jpg, .png and .jpeg. Use the "photo" field in players.js for another file name.
+    return custom ? [`photos/${custom}`] : PHOTO_EXTS.map((ext) => `photos/${id}.${ext}`);
   }
   function resolvePhoto(id) {
     if (id in photoCache) return Promise.resolve(photoCache[id]);
@@ -223,11 +224,21 @@
       }).join("");
       const extra = list.length > MAX_PER_SLOT ? `<span class="more-tag">+${list.length - MAX_PER_SLOT} in subs</span>` : "";
       return `<div class="slot" style="left:${t.x}%;top:${t.y}%">
-          ${shirtSVG(starter ? starter.no : "", t.role === "GK")}
+          <span class="kit${t.role === "GK" ? " gk" : ""}"${starter ? ` data-photo="${esc(starter.p)}"` : ""}>${shirtSVG(starter ? starter.no : "", t.role === "GK")}</span>
           <span class="role-tag">${t.role}</span>
           <ul class="names">${names}</ul>${extra}
         </div>`;
     }).join("");
+
+    // Starters: show the face on the pitch once a photo exists; keep the shirt and number otherwise.
+    slotsEl.querySelectorAll(".kit[data-photo]").forEach((kit) => {
+      const pid = kit.dataset.photo;
+      resolvePhoto(pid).then((url) => {
+        if (!url || !kit.isConnected) return;
+        kit.classList.add("has-face");
+        kit.innerHTML = `<img class="face" src="${esc(url)}" alt="${esc(player(pid).name)}">`;
+      });
+    });
 
     renderSeasonInfo(s);
     renderSubs(subs);
@@ -396,8 +407,10 @@
               <td>${fmt(c.apps)}</td><td>${fmt(c.gls)}</td></tr>`).join("")}</tbody>
         </table>
         <p class="small-note">* Counted only from seasons already added to the app. Click a season to see that squad.</p>
+        <p class="small-note photo-hint" hidden>No photo yet. Add it as <code>photos/${esc(pid)}.webp</code> (or .jpg / .png).</p>
       </div>`;
     fillPhoto($(".profile-photo", $("#modalBody")), pid);
+    resolvePhoto(pid).then((url) => { const h = $(".photo-hint", $("#modalBody")); if (h && !url) h.hidden = false; });
     $("#modal").hidden = false;
     document.body.style.overflow = "hidden";
   }

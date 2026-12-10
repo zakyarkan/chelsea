@@ -19,18 +19,18 @@ Plain HTML/CSS/JS, no build step. It also works if you open `index.html` directl
 
 ## Add player photos
 
-Put one photo per player in `photos/`, named after the player's **id** in `data/players.js`, as **.jpg**:
+Put one photo per player in `photos/`, named after the player's **id** in `data/players.js`. WebP, JPG, PNG and JPEG all work:
 
 ```
-photos/palmer.jpg
+photos/palmer.webp
 photos/lampard.jpg
-photos/terry.jpg
+photos/terry.png
 ```
 
+- The first-choice player in each position (the bold name) shows his face on the pitch. Without a photo, the shirt and number are shown.
+- The player profile shows the exact file name to use when a photo is missing.
 - Portrait shape works best (about 3:4, face near the top), around 400×530 px.
-- If a file is missing, the app shows a silhouette with the shirt number.
-- For a different file name or format, add `photo: "palmer.png"` to that player in `data/players.js`.
-- If the site is public, use photos you are allowed to share (for example from Wikimedia Commons with a free licence).
+- For a different file name, add `photo: "palmer-2012.png"` to that player in `data/players.js`.
 
 ## Add a new season
 
