@@ -24,7 +24,7 @@ CFC.formations = {
     { slot: "LCM", role: "CM", x: 26, y: 42 },
     { slot: "RCM", role: "CM", x: 74, y: 42 },
     { slot: "LW", role: "LW", x: 15, y: 17 },
-    { slot: "ST", role: "ST", x: 50, y: 11 },
+    { slot: "ST", role: "ST", x: 50, y: 12 },
     { slot: "RW", role: "RW", x: 85, y: 17 },
   ],
   "4-2-3-1": [
@@ -38,7 +38,7 @@ CFC.formations = {
     { slot: "LAM", role: "LW", x: 14, y: 29 },
     { slot: "CAM", role: "AM", x: 50, y: 31 },
     { slot: "RAM", role: "RW", x: 86, y: 29 },
-    { slot: "ST", role: "ST", x: 50, y: 10 },
+    { slot: "ST", role: "ST", x: 50, y: 12 },
   ],
   "3-4-2-1": [
     { slot: "GK", role: "GK", x: 50, y: 88 },
@@ -51,7 +51,7 @@ CFC.formations = {
     { slot: "RWB", role: "RWB", x: 88, y: 45 },
     { slot: "LAM", role: "AM", x: 25, y: 26 },
     { slot: "RAM", role: "AM", x: 75, y: 26 },
-    { slot: "ST", role: "ST", x: 50, y: 10 },
+    { slot: "ST", role: "ST", x: 50, y: 12 },
   ],
   "3-4-3": [
     { slot: "GK", role: "GK", x: 50, y: 88 },
@@ -63,7 +63,7 @@ CFC.formations = {
     { slot: "RCM", role: "CM", x: 63, y: 49 },
     { slot: "RWB", role: "RWB", x: 88, y: 45 },
     { slot: "LW", role: "LW", x: 18, y: 17 },
-    { slot: "ST", role: "ST", x: 50, y: 11 },
+    { slot: "ST", role: "ST", x: 50, y: 12 },
     { slot: "RW", role: "RW", x: 82, y: 17 },
   ],
   "3-5-2": [
@@ -90,7 +90,7 @@ CFC.formations = {
     { slot: "LCM", role: "CM", x: 37, y: 38 },
     { slot: "RCM", role: "CM", x: 63, y: 38 },
     { slot: "RM", role: "RM", x: 87, y: 36 },
-    { slot: "ST", role: "ST", x: 50, y: 11 },
+    { slot: "ST", role: "ST", x: 50, y: 12 },
   ],
   "4-3-1-2": [
     { slot: "GK", role: "GK", x: 50, y: 88 },
@@ -116,6 +116,6 @@ CFC.formations = {
     { slot: "RCM", role: "CM", x: 63, y: 49 },
     { slot: "RM", role: "RM", x: 87, y: 45 },
     { slot: "SS", role: "SS", x: 50, y: 28 },
-    { slot: "ST", role: "ST", x: 50, y: 10 },
+    { slot: "ST", role: "ST", x: 50, y: 12 },
   ],
 };

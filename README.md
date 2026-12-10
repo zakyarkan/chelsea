@@ -19,16 +19,16 @@ Plain HTML/CSS/JS, no build step. It also works if you open `index.html` directl
 
 ## Add player photos
 
-Each player can have two photos, named after the player's **id** in `data/players.js` (WebP, JPG, PNG or JPEG):
+One photo per player in `photos/pitch/`, named after the player's **id** in `data/players.js` (WebP, JPG, PNG or JPEG):
 
 ```
-photos/pitch/terry.webp   official photo: his face on the pitch when he is the bold first choice
-photos/terry.jpg          card photo (any picture): hover card, profile, Players grid, quiz
+photos/pitch/palmer.webp
+photos/pitch/terry.png
 ```
 
-- No official photo → the pitch shows the shirt and number. No card photo → the card uses the official photo.
-- The player profile lists the exact file names that are still missing.
-- More details in `photos/README.md`.
+- The same photo shows on the pitch for the bold first choice (no frame, so a transparent cut-out looks best), and in the hover card, profile, Players grid and quiz.
+- No photo → the pitch shows the shirt and number, cards show a silhouette.
+- The player profile shows the exact file name when a photo is missing. More details in `photos/README.md`.
 
 ## Add a new season
 
