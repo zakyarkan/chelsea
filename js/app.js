@@ -21,7 +21,7 @@
     RSA: ["South Africa", "🇿🇦"], GEO: ["Georgia", "🇬🇪"], SVN: ["Slovenia", "🇸🇮"], NGR: ["Nigeria", "🇳🇬"],
     CRC: ["Costa Rica", "🇨🇷"], PAR: ["Paraguay", "🇵🇾"], EGY: ["Egypt", "🇪🇬"], GAB: ["Gabon", "🇬🇦"],
     BIH: ["Bosnia and Herzegovina", "🇧🇦"], SLE: ["Sierra Leone", "🇸🇱"], ZAM: ["Zambia", "🇿🇲"], HUN: ["Hungary", "🇭🇺"],
-    ALG: ["Algeria", "🇩🇿"], LBR: ["Liberia", "🇱🇷"], TOG: ["Togo", "🇹🇬"], ANG: ["Angola", "🇦🇴"],
+    ALG: ["Algeria", "🇩🇿"], CYP: ["Cyprus", "🇨🇾"], UGA: ["Uganda", "🇺🇬"], LBR: ["Liberia", "🇱🇷"], TOG: ["Togo", "🇹🇬"], ANG: ["Angola", "🇦🇴"],
     MNE: ["Montenegro", "🇲🇪"], KSA: ["Saudi Arabia", "🇸🇦"], IRN: ["Iran", "🇮🇷"], BUR: ["Burkina Faso", "🇧🇫"], CPV: ["Cape Verde", "🇨🇻"],
     GUI: ["Guinea", "🇬🇳"], COD: ["DR Congo", "🇨🇩"], CAN: ["Canada", "🇨🇦"], NZL: ["New Zealand", "🇳🇿"], TRI: ["Trinidad and Tobago", "🇹🇹"],
   };

@@ -17,6 +17,7 @@ CFC.addSeason({
   notes: [
     "Mourinho's first season: Chelsea's first league title in 50 years.",
     "Only 15 league goals conceded – still a Premier League record.",
+    "Mutu was released in October 2004 after failing a drugs test.",
   ],
   lineup: {
     GK: [
@@ -37,7 +38,7 @@ CFC.addSeason({
     LB: [
       { p: "gallas", no: 13, apps: 46, gls: 2 },
       { p: "bridge", no: 18, apps: 25, gls: 0 },
-      { p: "babayaro", no: 3, apps: null, gls: null, left: "Newcastle United" },
+      { p: "babayaro", no: 3, apps: 5, gls: 0, left: { type: "sold", to: "Newcastle United", fee: "£1m", date: "1 Jan 2005" } },
     ],
     DM: [
       { p: "makelele", no: 4, apps: 50, gls: 1 },
@@ -51,7 +52,7 @@ CFC.addSeason({
     ],
     LCM: [
       { p: "tiago", no: 30, apps: 51, gls: 4 },
-      { p: "jarosik", no: 27, apps: 20, gls: 0 },
+      { p: "jarosik", no: 27, apps: 20, gls: 0, joined: { type: "signed", from: "CSKA Moscow", date: "7 Jan 2005" } },
       { p: "parker", no: 19, apps: 11, gls: 0 },
     ],
     RW: [
@@ -61,7 +62,7 @@ CFC.addSeason({
     ],
     LW: [
       { p: "robben", no: 16, apps: 29, gls: 9 },
-      { p: "mutu", no: 7, apps: null, gls: null, left: "Released" },
+      { p: "mutu", no: 7, apps: 2, gls: 0, left: { type: "released", to: "Juventus (Jan 2005)", date: "Oct 2004" } },
     ],
     ST: [
       { p: "gudjohnsen", no: 22, apps: 57, gls: 16 },

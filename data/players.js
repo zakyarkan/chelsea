@@ -160,4 +160,30 @@ CFC.addPlayers({
   "melchiot": { name: "Mario Melchiot", short: "Melchiot", nat: "NED", pos: "DF" },
   "dalla-bona": { name: "Samuele Dalla Bona", short: "Dalla Bona", nat: "ITA", pos: "MF" },
   "wolleaston": { name: "Robert Wolleaston", short: "Wolleaston", nat: "ENG", pos: "MF" },
+
+  // ---------- 2000/01 ----------
+  "hasselbaink": { name: "Jimmy Floyd Hasselbaink", short: "Hasselbaink", nat: "NED", pos: "FW" },
+  "jokanovic": { name: "Slaviša Jokanović", short: "Jokanović", nat: "SRB", pos: "MF" },
+  "stanic": { name: "Mario Stanić", short: "Stanić", nat: "CRO", pos: "MF" },
+  "gronkjaer": { name: "Jesper Grønkjær", short: "Grønkjær", nat: "DEN", pos: "MF" },
+  "bogarde": { name: "Winston Bogarde", short: "Bogarde", nat: "NED", pos: "DF" },
+  "panucci": { name: "Christian Panucci", short: "Panucci", nat: "ITA", pos: "DF" },
+  "aleksidze": { name: "Rati Aleksidze", short: "Aleksidze", nat: "GEO", pos: "FW" },
+
+  // ---------- 2001/02 – 2002/03 ----------
+  "petit": { name: "Emmanuel Petit", short: "Petit", nat: "FRA", pos: "MF" },
+  "zenden": { name: "Boudewijn Zenden", short: "Zenden", nat: "NED", pos: "MF" },
+  "bosnich": { name: "Mark Bosnich", short: "Bosnich", nat: "AUS", pos: "GK" },
+  "cole-c": { name: "Carlton Cole", short: "C. Cole", nat: "ENG", pos: "FW" },
+  "keenan": { name: "Joe Keenan", short: "Keenan", nat: "ENG", pos: "MF" },
+  "kitamirike": { name: "Joel Kitamirike", short: "Kitamirike", nat: "UGA", pos: "DF" },
+  "knight": { name: "Leon Knight", short: "Knight", nat: "ENG", pos: "FW" },
+  "de-lucas": { name: "Enrique de Lucas", short: "De Lucas", nat: "ESP", pos: "MF" },
+
+  // ---------- 2003/04 ----------
+  "veron": { name: "Juan Sebastián Verón", short: "Verón", nat: "ARG", pos: "MF" },
+  "crespo": { name: "Hernán Crespo", short: "Crespo", nat: "ARG", pos: "FW" },
+  "sullivan": { name: "Neil Sullivan", short: "Sullivan", nat: "SCO", pos: "GK" },
+  "ambrosio": { name: "Marco Ambrosio", short: "Ambrosio", nat: "ITA", pos: "GK" },
+  "nicolas": { name: "Alexis Nicolas", short: "Nicolas", nat: "CYP", pos: "MF" },
 });
