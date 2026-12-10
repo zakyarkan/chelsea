@@ -241,4 +241,19 @@ CFC.addPlayers({
   "mceachran": { name: "Josh McEachran", short: "McEachran", nat: "ENG", pos: "MF" },
   "bertrand": { name: "Ryan Bertrand", short: "Bertrand", nat: "ENG", pos: "DF" },
   "mellis": { name: "Jacob Mellis", short: "Mellis", nat: "ENG", pos: "MF" },
+
+  // ---------- 2011/12 – 2012/13 ----------
+  "mata": { name: "Juan Mata", short: "Mata", nat: "ESP", pos: "MF" },
+  "meireles": { name: "Raul Meireles", short: "Meireles", nat: "POR", pos: "MF" },
+  "romeu": { name: "Oriol Romeu", short: "Romeu", nat: "ESP", pos: "MF" },
+  "lukaku": { name: "Romelu Lukaku", short: "Lukaku", nat: "BEL", pos: "FW" },
+  "cahill": { name: "Gary Cahill", short: "Cahill", nat: "ENG", pos: "DF" },
+  "hazard": { name: "Eden Hazard", short: "Hazard", nat: "BEL", pos: "FW" },
+  "oscar": { name: "Oscar", short: "Oscar", nat: "BRA", pos: "MF" },
+  "moses": { name: "Victor Moses", short: "Moses", nat: "NGA", pos: "MF" },
+  "azpilicueta": { name: "César Azpilicueta", short: "Azpilicueta", nat: "ESP", pos: "DF" },
+  "ba": { name: "Demba Ba", short: "Ba", nat: "SEN", pos: "FW" },
+  "marin": { name: "Marko Marin", short: "Marin", nat: "GER", pos: "MF" },
+  "piazon": { name: "Lucas Piazon", short: "Piazon", nat: "BRA", pos: "MF" },
+  "ake": { name: "Nathan Aké", short: "Aké", nat: "NED", pos: "DF" },
 });
