@@ -108,23 +108,34 @@
   }
 
   // ---------- photos ----------
-  const photoCache = {}; // id -> url | null
+  // Two photos per player:
+  //   official (pitch) photo: photos/pitch/<id>.webp|jpg|png|jpeg  -> face on the pitch for the bold starter
+  //   card photo (any picture): photos/<id>.webp|jpg|png|jpeg      -> hover card, profile, players grid, quiz
+  // The card falls back to the official photo; the pitch falls back to the shirt and number.
+  // Custom file names: "photo" / "pitchPhoto" fields in players.js (paths relative to photos/).
   const PHOTO_EXTS = ["webp", "jpg", "png", "jpeg"];
-  function photoUrls(id) {
-    const custom = player(id).photo;
-    // Tries photos/<id>.webp, then .jpg, .png and .jpeg. Use the "photo" field in players.js for another file name.
-    return custom ? [`photos/${custom}`] : PHOTO_EXTS.map((ext) => `photos/${id}.${ext}`);
-  }
-  function resolvePhoto(id) {
-    if (id in photoCache) return Promise.resolve(photoCache[id]);
-    const urls = photoUrls(id);
-    return new Promise((resolve) => {
+  const probeCache = {}; // "kind:id" -> url | null
+  const photoCache = {}; // id -> card url (with fallback) | null
+  function probe(kind, id) {
+    const key = `${kind}:${id}`;
+    if (key in probeCache) return probeCache[key];
+    const pl = player(id);
+    const custom = kind === "pitch" ? pl.pitchPhoto : pl.photo;
+    const dir = kind === "pitch" ? "photos/pitch/" : "photos/";
+    const urls = custom ? [`photos/${custom}`] : PHOTO_EXTS.map((ext) => `${dir}${id}.${ext}`);
+    return (probeCache[key] = new Promise((resolve) => {
       let i = 0;
       const img = new Image();
-      img.onload = () => { photoCache[id] = urls[i]; resolve(urls[i]); };
-      img.onerror = () => { i++; if (i < urls.length) img.src = urls[i]; else { photoCache[id] = null; resolve(null); } };
+      img.onload = () => resolve(urls[i]);
+      img.onerror = () => { i++; if (i < urls.length) img.src = urls[i]; else resolve(null); };
       img.src = urls[i];
-    });
+    }));
+  }
+  function resolvePitchPhoto(id) { return probe("pitch", id); }
+  function resolvePhoto(id) {
+    return probe("card", id)
+      .then((url) => url || probe("pitch", id))
+      .then((url) => (photoCache[id] = url));
   }
   const SILHOUETTE = `<svg class="silhouette" viewBox="0 0 100 116" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
       <circle class="head" cx="50" cy="40" r="20"/>
@@ -233,7 +244,7 @@
     // Starters: show the face on the pitch once a photo exists; keep the shirt and number otherwise.
     slotsEl.querySelectorAll(".kit[data-photo]").forEach((kit) => {
       const pid = kit.dataset.photo;
-      resolvePhoto(pid).then((url) => {
+      resolvePitchPhoto(pid).then((url) => {
         if (!url || !kit.isConnected) return;
         kit.classList.add("has-face");
         kit.innerHTML = `<img class="face" src="${esc(url)}" alt="${esc(player(pid).name)}">`;
@@ -407,10 +418,13 @@
               <td>${fmt(c.apps)}</td><td>${fmt(c.gls)}</td></tr>`).join("")}</tbody>
         </table>
         <p class="small-note">* Counted only from seasons already added to the app. Click a season to see that squad.</p>
-        <p class="small-note photo-hint" hidden>No photo yet. Add it as <code>photos/${esc(pid)}.webp</code> (or .jpg / .png).</p>
+        <p class="small-note photo-hint" data-kind="pitch" hidden>No official photo yet (face on the pitch). Add it as <code>photos/pitch/${esc(pid)}.webp</code> (or .jpg / .png).</p>
+        <p class="small-note photo-hint" data-kind="card" hidden>No card photo yet. Add it as <code>photos/${esc(pid)}.webp</code> (or .jpg / .png).</p>
       </div>`;
     fillPhoto($(".profile-photo", $("#modalBody")), pid);
-    resolvePhoto(pid).then((url) => { const h = $(".photo-hint", $("#modalBody")); if (h && !url) h.hidden = false; });
+    ["pitch", "card"].forEach((kind) => probe(kind, pid).then((url) => {
+      const h = $(`.photo-hint[data-kind="${kind}"]`, $("#modalBody")); if (h && !url) h.hidden = false;
+    }));
     $("#modal").hidden = false;
     document.body.style.overflow = "hidden";
   }

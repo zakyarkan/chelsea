@@ -1,14 +1,17 @@
 # Player photos
 
-Save one photo per player here, named with the player id: `<player-id>.webp`, `.jpg`, `.png` or `.jpeg`.
-For example `palmer.webp` or `lampard.jpg`. WebP files saved from a website can be used as they are.
+Each player can have two photos. Name them with the player id and use `.webp`, `.jpg`, `.png` or `.jpeg`.
 
-The player id is the key used in `data/players.js` (the part before the colon, e.g. `"palmer": { … }`).
-You can also see it in the address bar when you open a player's profile in the app.
+| Photo | Where it goes | Shown in |
+|---|---|---|
+| Official photo | `photos/pitch/<player-id>.webp` | The face on the pitch for the bold (first-choice) player |
+| Card photo (any picture you like) | `photos/<player-id>.webp` | Hover card, player profile, Players grid, quiz |
 
-Where the photo appears:
-- On the pitch, for the first-choice player in each position (round crop, face near the top).
-  Until a photo is added, the shirt with his number is shown instead.
-- In the hover card, the player profile and the "Who is this player?" quiz question.
+Examples: `photos/pitch/terry.webp` (official headshot) and `photos/terry.jpg` (lifting a trophy).
 
-A portrait shape (about 3:4) with the face near the top looks best.
+- If the official photo is missing, the pitch shows the shirt and number.
+- If the card photo is missing, the card uses the official photo; if both are missing, a silhouette.
+- The player id is the key in `data/players.js`. A player's profile in the app shows the exact file names still missing.
+- Official photo: square or portrait with the face near the top (it is cropped to a circle).
+  Card photo: portrait (about 3:4) looks best.
+- Other file names: add `pitchPhoto: "pitch/terry-2005.png"` or `photo: "terry-ucl.jpg"` to the player in `data/players.js`.
