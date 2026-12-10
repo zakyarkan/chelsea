@@ -186,4 +186,25 @@ CFC.addPlayers({
   "sullivan": { name: "Neil Sullivan", short: "Sullivan", nat: "SCO", pos: "GK" },
   "ambrosio": { name: "Marco Ambrosio", short: "Ambrosio", nat: "ITA", pos: "GK" },
   "nicolas": { name: "Alexis Nicolas", short: "Nicolas", nat: "CYP", pos: "MF" },
+
+  // ---------- 2005/06 ----------
+  "essien": { name: "Michael Essien", short: "Essien", nat: "GHA", pos: "MF" },
+  "wright-phillips": { name: "Shaun Wright-Phillips", short: "Wright-Phillips", nat: "ENG", pos: "MF" },
+  "del-horno": { name: "Asier del Horno", short: "Del Horno", nat: "ESP", pos: "DF" },
+  "maniche": { name: "Maniche", short: "Maniche", nat: "POR", pos: "MF" },
+  "diarra-l": { name: "Lassana Diarra", short: "Diarra", nat: "FRA", pos: "MF" },
+  "smith-jimmy": { name: "Jimmy Smith", short: "Smith", nat: "ENG", pos: "MF" },
+
+  // ---------- 2006/07 ----------
+  "shevchenko": { name: "Andriy Shevchenko", short: "Shevchenko", nat: "UKR", pos: "FW" },
+  "ballack": { name: "Michael Ballack", short: "Ballack", nat: "GER", pos: "MF" },
+  "kalou": { name: "Salomon Kalou", short: "Kalou", nat: "CIV", pos: "FW" },
+  "mikel": { name: "John Obi Mikel", short: "Mikel", nat: "NGA", pos: "MF" },
+  "cole-a": { name: "Ashley Cole", short: "A. Cole", nat: "ENG", pos: "DF" },
+  "boulahrouz": { name: "Khalid Boulahrouz", short: "Boulahrouz", nat: "NED", pos: "DF" },
+  "hilario": { name: "Henrique Hilário", short: "Hilário", nat: "POR", pos: "GK" },
+  "sahar": { name: "Ben Sahar", short: "Sahar", nat: "ISR", pos: "FW" },
+  "sinclair-s": { name: "Scott Sinclair", short: "S. Sinclair", nat: "ENG", pos: "FW" },
+  "woods-m": { name: "Michael Woods", short: "Woods", nat: "ENG", pos: "MF" },
+  "hutchinson": { name: "Sam Hutchinson", short: "Hutchinson", nat: "ENG", pos: "DF" },
 });
