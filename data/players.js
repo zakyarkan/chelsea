@@ -224,4 +224,21 @@ CFC.addPlayers({
   "stoch": { name: "Miroslav Stoch", short: "Stoch", nat: "SVK", pos: "MF" },
   "quaresma": { name: "Ricardo Quaresma", short: "Quaresma", nat: "POR", pos: "MF" },
   "mineiro": { name: "Mineiro", short: "Mineiro", nat: "BRA", pos: "MF" },
+
+  // ---------- 2009/10 – 2010/11 ----------
+  "zhirkov": { name: "Yuri Zhirkov", short: "Zhirkov", nat: "RUS", pos: "DF" },
+  "sturridge": { name: "Daniel Sturridge", short: "Sturridge", nat: "ENG", pos: "FW" },
+  "turnbull": { name: "Ross Turnbull", short: "Turnbull", nat: "ENG", pos: "GK" },
+  "matic": { name: "Nemanja Matić", short: "Matić", nat: "SRB", pos: "MF" },
+  "borini": { name: "Fabio Borini", short: "Borini", nat: "ITA", pos: "FW" },
+  "kakuta": { name: "Gaël Kakuta", short: "Kakuta", nat: "FRA", pos: "MF" },
+  "bruma": { name: "Jeffrey Bruma", short: "Bruma", nat: "NED", pos: "DF" },
+  "van-aanholt": { name: "Patrick van Aanholt", short: "Van Aanholt", nat: "NED", pos: "DF" },
+  "ramires": { name: "Ramires", short: "Ramires", nat: "BRA", pos: "MF" },
+  "torres": { name: "Fernando Torres", short: "Torres", nat: "ESP", pos: "FW" },
+  "luiz": { name: "David Luiz", short: "Luiz", nat: "BRA", pos: "DF" },
+  "benayoun": { name: "Yossi Benayoun", short: "Benayoun", nat: "ISR", pos: "MF" },
+  "mceachran": { name: "Josh McEachran", short: "McEachran", nat: "ENG", pos: "MF" },
+  "bertrand": { name: "Ryan Bertrand", short: "Bertrand", nat: "ENG", pos: "DF" },
+  "mellis": { name: "Jacob Mellis", short: "Mellis", nat: "ENG", pos: "MF" },
 });
