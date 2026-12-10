@@ -319,4 +319,22 @@ CFC.addPlayers({
   "kepa": { name: "Kepa Arrizabalaga", short: "Kepa", nat: "ESP", pos: "GK" },
   "kovacic": { name: "Mateo Kovačić", short: "Kovačić", nat: "CRO", pos: "MF" },
   "higuain": { name: "Gonzalo Higuaín", short: "Higuaín", nat: "ARG", pos: "FW" },
+
+  // ---------- 2019/20 ----------
+  "mount": { name: "Mason Mount", short: "Mount", nat: "ENG", pos: "MF" },
+  "pulisic": { name: "Christian Pulisic", short: "Pulisic", nat: "USA", pos: "FW" },
+  "gilmour": { name: "Billy Gilmour", short: "Gilmour", nat: "SCO", pos: "MF" },
+  "lamptey": { name: "Tariq Lamptey", short: "Lamptey", nat: "ENG", pos: "DF" },
+  "anjorin": { name: "Tino Anjorin", short: "Anjorin", nat: "ENG", pos: "MF" },
+  "guehi": { name: "Marc Guéhi", short: "Guéhi", nat: "ENG", pos: "DF" },
+  "maatsen": { name: "Ian Maatsen", short: "Maatsen", nat: "NED", pos: "DF" },
+  "broja": { name: "Armando Broja", short: "Broja", nat: "ALB", pos: "FW" },
+
+  // ---------- 2020/21 ----------
+  "thiago-silva": { name: "Thiago Silva", short: "Thiago Silva", nat: "BRA", pos: "DF" },
+  "werner": { name: "Timo Werner", short: "Werner", nat: "GER", pos: "FW" },
+  "havertz": { name: "Kai Havertz", short: "Havertz", nat: "GER", pos: "MF" },
+  "chilwell": { name: "Ben Chilwell", short: "Chilwell", nat: "ENG", pos: "DF" },
+  "ziyech": { name: "Hakim Ziyech", short: "Ziyech", nat: "MAR", pos: "MF" },
+  "mendy-e": { name: "Édouard Mendy", short: "Mendy", nat: "SEN", pos: "GK" },
 });
