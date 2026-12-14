@@ -404,7 +404,7 @@ html { background: var(--navy-900); }
 .chip-p.sel { outline: 2px solid var(--gold); background: var(--blue-bright); }
 .chip-p.dragging { opacity: .3; }
 .chip-p.ghost { position: fixed; left: 0; top: 0; z-index: 1000; pointer-events: none; cursor: grabbing; box-shadow: 0 10px 24px rgba(0,0,0,.5); }
-.chip-p.ghost.back { transition: transform .25s ease; opacity: .7; }
+.chip-p.ghost.back { transition: left .25s ease, top .25s ease; opacity: .7; }
 .chip-p.shake { animation: shake .35s; background: var(--red); }
 @keyframes shake { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
 

@@ -1,7 +1,7 @@
 // Service worker: makes the app installable and usable offline.
 // - App files and season data: network first (always fresh when online), cached copy when offline.
 // - Photos, fonts and icons: served from cache straight away, refreshed in the background.
-const CACHE = "cfc-squads-v1";
+const CACHE = "cfc-squads-v2";
 
 self.CFC = {};
 importScripts("data/manifest.js"); // gives CFC.manifest = list of season ids

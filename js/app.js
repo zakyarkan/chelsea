@@ -848,7 +848,10 @@
     if (tg.t.role !== it.role) {
       it.tries++; drag.wrong++;
       flash(slotEl, "flash-bad");
-      if (chip) flash(chip, "shake");
+      if (chip) {
+        flash(chip, "shake");
+        chip.addEventListener("animationend", () => chip.classList.remove("shake"), { once: true });
+      }
       toast(`✗ ${name} is not a ${tg.t.role}`, "bad");
       if (navigator.vibrate) navigator.vibrate(60);
       dragStats();
@@ -892,7 +895,10 @@
         const r = st.chip.getBoundingClientRect();
         st.dx = st.x0 - r.left; st.dy = st.y0 - r.top;
         st.ghost = st.chip.cloneNode(true);
-        st.ghost.classList.add("ghost"); st.ghost.classList.remove("sel");
+        // The copy that follows the finger must not carry the red "shake" animation from an earlier wrong drop,
+        // otherwise the animation overrides its position and it jumps to the top-left corner.
+        st.ghost.classList.remove("sel", "shake", "dragging");
+        st.ghost.classList.add("ghost");
         document.body.appendChild(st.ghost);
         st.chip.classList.add("dragging");
         selectChip(null);
@@ -903,7 +909,8 @@
         }, 16);
       }
       ev.preventDefault();
-      st.ghost.style.transform = `translate(${st.x - st.dx}px, ${st.y - st.dy}px)`;
+      st.ghost.style.left = `${st.x - st.dx}px`;
+      st.ghost.style.top = `${st.y - st.dy}px`;
       setOver(slotAt(st.x, st.y));
     }
     function end(ev, cancel) {
@@ -923,7 +930,7 @@
       // fly back to the list
       const r = s0.chip.isConnected ? s0.chip.getBoundingClientRect() : null;
       s0.ghost.classList.add("back");
-      if (r) s0.ghost.style.transform = `translate(${r.left}px, ${r.top}px)`;
+      if (r) { s0.ghost.style.left = `${r.left}px`; s0.ghost.style.top = `${r.top}px`; }
       setTimeout(() => s0.ghost.remove(), 260);
     }
     const onUp = (ev) => end(ev, false);
