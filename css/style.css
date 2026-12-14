@@ -347,3 +347,111 @@ html { background: var(--navy-900); }
 .move.in { color: #9ee8bd; }
 .move.out { color: #ffb7b3; }
 .subs-item .mv { display: block; font-size: 11.5px; font-weight: 500; color: #ffb7b3; }
+
+/* ---------- Season quiz button & install button ---------- */
+.season-bar { flex-wrap: wrap; }
+.season-quiz {
+  margin-left: 6px; padding: 9px 16px; border-radius: 999px; font-weight: 700; font-size: 14px;
+  color: #1c1300; background: linear-gradient(180deg, #f3cd5b, var(--gold)); white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(219, 161, 17, .25);
+}
+.season-quiz:hover { filter: brightness(1.08); }
+@media (max-width: 520px) { .season-quiz { flex-basis: 100%; text-align: center; margin: 4px 0 0; } }
+.install-btn {
+  margin-left: 8px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--gold);
+  background: transparent; color: var(--gold); font-weight: 700; font-size: 13px; cursor: pointer; white-space: nowrap;
+}
+
+/* ---------- Quiz modes ---------- */
+.quiz-modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; max-width: 720px; }
+.mode-card {
+  display: flex; flex-direction: column; gap: 6px; padding: 20px; border-radius: var(--radius);
+  background: var(--card); border: 1px solid var(--line); transition: border-color .15s, transform .15s;
+}
+.mode-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+.mode-card b { font-family: var(--font-head); font-size: 22px; letter-spacing: .5px; font-weight: 600; }
+.mode-card small { color: var(--muted); font-size: 14px; line-height: 1.45; }
+.mode-ico {
+  width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
+  font-family: var(--font-head); font-size: 26px; font-weight: 700; color: #1c1300; background: var(--gold);
+}
+.btn.no-ml { margin-left: 0; }
+.btn.small { margin-top: 0; padding: 7px 14px; font-size: 13px; }
+.result-split { display: flex; justify-content: center; gap: 16px; font-weight: 700; font-size: 16px; }
+.ok { color: var(--green); }
+.bad { color: var(--red); }
+.quiz-score .btn.ghost { margin-left: 4px; margin-right: 4px; }
+
+/* ---------- Drag quiz ---------- */
+.drag-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; max-width: 960px; }
+.drag-stats { display: flex; gap: 16px; font-weight: 600; font-size: 15px; }
+.drag-stats b { font-family: var(--font-head); font-size: 19px; }
+.drag-layout { display: grid; grid-template-columns: minmax(0, 640px) 300px; gap: 20px; align-items: start; max-width: 960px; }
+.drag-pool {
+  position: sticky; top: 76px; background: var(--navy-800); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 12px 14px; max-height: calc(100vh - 96px); overflow: auto;
+}
+.drag-pool .card-title { font-size: 17px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: baseline; }
+.drag-pool .card-title small { font-family: var(--font-body); font-size: 12px; color: var(--muted); letter-spacing: 0; text-transform: none; }
+.pool { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip-p {
+  touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab;
+  font-family: var(--font-head); font-weight: 600; text-transform: uppercase; font-size: 14px; letter-spacing: .3px;
+  color: #fff; background: var(--blue); border: 1px solid rgba(255,255,255,.25); border-radius: 8px; padding: 6px 9px;
+}
+.chip-p .no { color: var(--gold); margin-right: 4px; font-weight: 700; }
+.chip-p .no.unk { color: rgba(255,255,255,.45); }
+.chip-p.sel { outline: 2px solid var(--gold); background: var(--blue-bright); }
+.chip-p.dragging { opacity: .3; }
+.chip-p.ghost { position: fixed; left: 0; top: 0; z-index: 1000; pointer-events: none; cursor: grabbing; box-shadow: 0 10px 24px rgba(0,0,0,.5); }
+.chip-p.ghost.back { transition: transform .25s ease; opacity: .7; }
+.chip-p.shake { animation: shake .35s; background: var(--red); }
+@keyframes shake { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
+
+.drag-pitch .dslot {
+  pointer-events: auto; border-radius: 10px; padding: 4px 2px 5px; min-height: 52px;
+  transition: background .12s, box-shadow .12s;
+}
+.drag-pitch.picking .dslot { cursor: pointer; background: rgba(255,255,255,.06); }
+.drag-pitch .dslot.over { background: rgba(255,255,255,.2); box-shadow: 0 0 0 2px var(--gold); }
+.dslot .pname { pointer-events: none; cursor: default; animation: pop .25s; }
+@keyframes pop { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.role-tag.big { font-size: clamp(10px, 2.2vw, 13px); padding: 1px 7px; color: #fff; background: rgba(0,0,0,.35); }
+.ph {
+  display: inline-block; width: clamp(54px, 13vw, 86px); height: clamp(13px, 2.6vw, 17px); margin: 1px 0;
+  border: 1.5px dashed rgba(255,255,255,.55); border-radius: 4px; background: rgba(0,0,0,.12);
+}
+.dslot.flash-ok { animation: flashOk .6s; }
+.dslot.flash-bad { animation: flashBad .6s; }
+@keyframes flashOk { 0% { background: rgba(60,207,122,.6); } 100% { background: transparent; } }
+@keyframes flashBad { 0% { background: rgba(226,86,79,.7); } 100% { background: transparent; } }
+.drag-toast {
+  position: fixed; left: 50%; top: 74px; transform: translateX(-50%); z-index: 1100;
+  padding: 8px 16px; border-radius: 999px; font-weight: 700; font-size: 14px; pointer-events: none;
+  box-shadow: 0 8px 20px rgba(0,0,0,.4); white-space: nowrap;
+}
+.drag-toast.ok { background: var(--green); color: #032312; }
+.drag-toast.bad { background: var(--red); color: #fff; }
+.drag-toast.info { background: var(--navy-800); color: #fff; border: 1px solid var(--line); }
+.drag-result { margin-top: 18px; max-width: 640px; }
+.missed-title { font-family: var(--font-head); font-weight: 600; letter-spacing: .5px; margin: 14px 0 6px; font-size: 17px; }
+.missed { list-style: none; margin: 0; padding: 0; columns: 2 200px; font-size: 14px; }
+.missed li { padding: 4px 0; break-inside: avoid; color: var(--muted); }
+.missed li b { color: #fff; }
+
+@media (max-width: 900px) {
+  .drag-layout { grid-template-columns: 1fr; gap: 10px; }
+  /* Player list stays at the bottom of the screen while you drag up to the pitch */
+  .drag-pool {
+    position: sticky; top: auto; bottom: 0; z-index: 30; max-height: 34vh;
+    border-radius: 14px 14px 0 0; margin: 0 calc(-1 * clamp(10px, 3vw, 28px)); padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    box-shadow: 0 -10px 30px rgba(0,0,0,.45);
+  }
+  .chip-p { font-size: 13px; padding: 6px 8px; }
+}
+@media (max-width: 600px) {
+  .drag-pitch { aspect-ratio: 100 / 150; }
+  .drag-pitch .dslot { width: 31%; min-height: 44px; }
+  .ph { width: 58px; height: 13px; }
+}
+.mode-card, .mode-card *, .btn, .season-quiz, .install-btn { text-decoration: none; }

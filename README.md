@@ -30,6 +30,20 @@ photos/pitch/terry.png
 - No photo → the pitch shows the shirt and number, cards show a silhouette.
 - The player profile shows the exact file name when a photo is missing. More details in `photos/README.md`.
 
+## Install on Android
+
+Open the site in Chrome on the phone, then tap **Install** in the top bar (or Chrome menu ⋮ → **Install app** / **Add to Home screen**).
+The app gets its own icon, opens full screen and works offline after the first visit (`sw.js` caches the app, the data and the photos you have opened).
+
+## Quizzes
+
+- **Quiz** tab: 10 multiple-choice questions from all seasons.
+- **Quiz this season** (button next to the season picker): pick a mode for that season only.
+  - *Multiple choice*: 10 questions about that season (numbers, positions, manager, formation, results, cup runs, transfers, captain, photos).
+  - *Drag the players*: every name on the pitch (up to 3 per position) is in a shuffled list. Drag each one to his position, or tap a name and then a position.
+    A wrong drop counts as a mistake and the player goes back to the list. Any spot with the same role counts (e.g. either CB spot).
+    At the end you see how many you placed right first time and how many wrong moves you made.
+
 ## Add a new season
 
 1. Copy one of the files in `data/seasons/` (for example `2004-05.js`) and rename it, e.g. `2005-06.js`.

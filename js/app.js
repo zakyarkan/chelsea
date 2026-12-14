@@ -160,7 +160,7 @@
       const id = ALL_SEASONS.includes(parts[1]) ? parts[1] : currentSeason || AVAILABLE[AVAILABLE.length - 1];
       renderSquad(id);
     } else if (view === "players") renderPlayers();
-    else if (view === "quiz") { if (!quiz.started) startQuiz(); }
+    else if (view === "quiz") routeQuiz(parts[1], parts[2]);
     window.scrollTo(0, 0);
   }
   const goSeason = (id) => { location.hash = `#/squad/${id}`; };
@@ -191,6 +191,8 @@
     currentSeason = id;
     const s = CFC.seasons[id];
     $("#seasonSelect").value = id;
+    const qb = $("#seasonQuizBtn");
+    qb.hidden = !s; qb.href = `#/quiz/${id}`;
     const idx = AVAILABLE.indexOf(id);
     $("#prevSeason").disabled = idx <= 0;
     $("#nextSeason").disabled = idx === -1 || idx >= AVAILABLE.length - 1;
@@ -455,7 +457,8 @@
   }
 
   // ---------- quiz ----------
-  const quiz = { started: false, qs: [], i: 0, score: 0, answered: false };
+  const QUIZ_LEN = 10;
+  const quiz = { key: null, scope: null, qs: [], i: 0, score: 0, answered: false };
 
   function allEntries() {
     const out = [];
@@ -540,35 +543,189 @@
     },
   };
 
-  async function startQuiz() {
-    quiz.started = true;
-    $("#quiz").innerHTML = `<p class="subs-empty">Building your quiz…</p>`;
-    // Probe a sample of photos so photo questions can be used when photos exist.
-    const sample = shuffle(Object.keys(careers)).slice(0, 24);
-    await Promise.all(sample.map(resolvePhoto));
-    const kinds = Object.keys(generators);
-    const qs = [], seen = new Set();
+  // Season quiz: questions about one season only.
+  function seasonGens(sid) {
+    const s = CFC.seasons[sid];
+    const L = s.label;
+    const E = allEntries().filter((x) => x.season === sid);
+    const nm = (pid) => player(pid).name;
+    const names = E.map((x) => nm(x.pid));
+    const roleName = (r) => ROLE_NAME[r] || r;
+    const mk = (q, correct, pool, explain, extra = {}) => {
+      const options = makeOptions(correct, pool);
+      return options && { q, options, answer: correct, explain, season: sid, ...extra };
+    };
+    const allMoves = (field) => allEntries().map((x) => x[field]).filter((m) => m && typeof m === "object");
+    return {
+      number() {
+        const e = pick(E.filter((x) => x.no != null));
+        if (!e || E.filter((x) => x.no === e.no).length > 1) return null;
+        return mk(`Who wore the No. ${e.no} shirt in ${L}?`, nm(e.pid), names,
+          `<b>${esc(nm(e.pid))}</b> wore No. ${e.no} (${esc(roleName(e.role))}).`);
+      },
+      shirt() {
+        const e = pick(E.filter((x) => x.no != null));
+        if (!e) return null;
+        const pool = E.filter((x) => x.no != null && x.no !== e.no).map((x) => `No. ${x.no}`);
+        return mk(`Which squad number did ${nm(e.pid)} wear in ${L}?`, `No. ${e.no}`, pool,
+          `${esc(nm(e.pid))} wore <b>No. ${e.no}</b>.`);
+      },
+      role() {
+        const e = pick(E);
+        const line = (r) => (r === "GK" ? 0 : ["CB", "LB", "RB", "LWB", "RWB"].includes(r) ? 1 : ["DM", "CM", "AM", "LM", "RM"].includes(r) ? 2 : 3);
+        const pool = Object.keys(ROLE_NAME).filter((r) => line(r) !== line(e.role)).map(roleName);
+        return mk(`Which position did ${nm(e.pid)} play in ${L}?`, roleName(e.role), pool,
+          `${esc(nm(e.pid))} was ${e.depth === 0 ? "the first choice" : "an option"} at <b>${esc(roleName(e.role))}</b>.`);
+      },
+      manager() {
+        const pool = [...AVAILABLE.flatMap((id) => CFC.seasons[id].managers.map((m) => m.name)), ...EXTRA_MANAGERS];
+        return mk(`Who was Chelsea's manager for most of ${L}?`, s.formationBy, pool,
+          `<b>${esc(s.formationBy)}</b> was in charge for most of the season.`);
+      },
+      formation() {
+        return mk(`Which formation did ${s.formationBy} mostly use in ${L}?`, s.formation, Object.keys(CFC.formations),
+          `Mostly <b>${esc(s.formation)}</b>.`);
+      },
+      finish() {
+        if (s.inProgress || !s.league) return null;
+        const pool = Array.from({ length: Math.min(s.league.of, 14) }, (_, i) => ordinal(i + 1));
+        return mk(`Where did Chelsea finish in the league in ${L}?`, ordinal(s.league.pos), pool,
+          `<b>${ordinal(s.league.pos)}</b>, with ${s.league.pts} points (W${s.league.w} D${s.league.d} L${s.league.l}).`);
+      },
+      points() {
+        if (s.inProgress || !s.league) return null;
+        const p = s.league.pts;
+        const pool = [-9, -6, -3, 3, 6, 9].map((d) => p + d).filter((v) => v > 0).map(String);
+        return mk(`How many league points did Chelsea get in ${L}?`, String(p), pool,
+          `<b>${p} points</b>, finishing ${ordinal(s.league.pos)}.`);
+      },
+      scorer() {
+        if (!s.topScorer || !s.topScorer.p) return null;
+        const pool = E.filter((x) => x.role !== "GK").map((x) => nm(x.pid));
+        return mk(`Who was Chelsea's top scorer in ${L}?`, nm(s.topScorer.p), pool,
+          `<b>${esc(nm(s.topScorer.p))}</b>${s.topScorer.goals != null ? ` with ${s.topScorer.goals} goals` : ""}.`);
+      },
+      apps() {
+        const withApps = E.filter((x) => x.apps != null);
+        if (withApps.length < 4) return null;
+        const max = Math.max(...withApps.map((x) => x.apps));
+        const top = withApps.filter((x) => x.apps === max);
+        if (top.length !== 1) return null;
+        return mk(`Who made the most appearances in ${L}?`, nm(top[0].pid), withApps.map((x) => nm(x.pid)),
+          `<b>${esc(nm(top[0].pid))}</b> played ${max} games in all competitions.`);
+      },
+      cup() {
+        const c = pick((s.cups || []).filter((c) => c.result));
+        if (!c) return null;
+        const pool = [
+          ...AVAILABLE.flatMap((id) => (CFC.seasons[id].cups || []).filter((x) => x.name === c.name).map((x) => x.result)),
+          "Winners", "Runners-up", "Semi-finals", "Quarter-finals", "Fourth round", "Third round",
+        ];
+        return mk(`How far did Chelsea go in the ${c.name} in ${L}?`, c.result, pool, `${esc(c.name)}: <b>${esc(c.result)}</b>.`);
+      },
+      out() {
+        const e = pick(E.filter((x) => x.left && typeof x.left === "object" && x.left.to && !x.back));
+        if (!e) return null;
+        const pool = allMoves("left").map((m) => m.to).filter(Boolean);
+        return mk(`${nm(e.pid)} left Chelsea during ${L}. Where did he go?`, e.left.to, pool,
+          `${esc(nm(e.pid))}: <b>${esc(leftText(e.left))}</b>.`);
+      },
+      in() {
+        const e = pick(E.filter((x) => x.joined && typeof x.joined === "object" && x.joined.from && x.joined.type !== "returned"));
+        if (!e) return null;
+        const pool = allMoves("joined").map((m) => m.from).filter(Boolean);
+        return mk(`${nm(e.pid)} joined Chelsea during ${L}. Which club did he come from?`, e.joined.from, pool,
+          `${esc(nm(e.pid))}: <b>${esc(joinedText(e.joined))}</b>.`);
+      },
+      captain() {
+        const e = E.find((x) => x.captain);
+        if (!e) return null;
+        return mk(`Who was Chelsea's captain in ${L}?`, nm(e.pid), names, `<b>${esc(nm(e.pid))}</b> wore the armband.`);
+      },
+      photo() {
+        const e = pick(E.filter((x) => photoCache[x.pid]));
+        if (!e) return null;
+        return mk(`Who is this ${L} player?`, nm(e.pid), names, `That's <b>${esc(nm(e.pid))}</b>.`, { photo: photoCache[e.pid] });
+      },
+    };
+  }
+
+  // Routes: #/quiz (all seasons) · #/quiz/<season> (pick a mode) · #/quiz/<season>/mc · #/quiz/<season>/drag
+  function routeQuiz(sid, mode) {
+    const scope = CFC.seasons[sid] ? sid : null;
+    const key = scope ? `${scope}/${mode || ""}` : "all";
+    const s = scope && CFC.seasons[scope];
+    $("#quizTitle").textContent = s ? `${s.label} Quiz` : "Blues Quiz";
+    $("#quizIntro").innerHTML = !s
+      ? "10 questions drawn from every season in the app. For one season only, open that season and tap <b>Quiz this season</b>."
+      : mode === "drag" ? `Drag every player to the position he played in ${s.label} (${esc(s.formation)}).`
+      : mode === "mc" ? `10 questions about the ${s.label} season.`
+      : `Two ways to test yourself on the ${s.label} squad.`;
+    if (key === quiz.key && (mode || !scope)) return; // keep a running game when coming back
+    quiz.key = key;
+    if (s && mode === "drag") startDrag(scope);
+    else if (s && mode === "mc") startQuiz(scope);
+    else if (s) drawModes(scope);
+    else startQuiz(null);
+  }
+
+  function drawModes(sid) {
+    const s = CFC.seasons[sid];
+    const n = dragItems(sid).length;
+    $("#quiz").innerHTML = `
+      <div class="quiz-modes">
+        <a class="mode-card" href="#/quiz/${sid}/mc">
+          <span class="mode-ico">?</span>
+          <b>Multiple choice</b>
+          <small>10 questions about ${esc(s.label)}: squad numbers, positions, transfers, results.</small>
+        </a>
+        <a class="mode-card" href="#/quiz/${sid}/drag">
+          <span class="mode-ico">⇅</span>
+          <b>Drag the players</b>
+          <small>Put all ${n} players from the pitch into their positions in the ${esc(s.formation)}.</small>
+        </a>
+      </div>
+      <p><a class="btn ghost no-ml" href="#/squad/${sid}">‹ Back to ${esc(s.label)} squad</a></p>`;
+  }
+
+  async function startQuiz(scope) {
+    quiz.scope = scope;
+    $("#quiz").innerHTML = `<div class="card quiz-card"><p class="subs-empty">Building your quiz…</p></div>`;
+    // Probe photos so photo questions can be used when photos exist.
+    const ids = scope ? [...new Set(allEntries().filter((x) => x.season === scope).map((x) => x.pid))] : shuffle(Object.keys(careers)).slice(0, 24);
+    await Promise.all(ids.map(resolvePhoto));
+    const gens = scope ? seasonGens(scope) : generators;
+    const kinds = Object.keys(gens);
+    const cap = scope ? 2 : 3; // max questions of one kind
+    const qs = [], seen = new Set(), used = {};
     let tries = 0;
-    while (qs.length < 10 && tries++ < 400) {
-      const q = generators[pick(kinds)]();
-      if (q && !seen.has(q.q)) { seen.add(q.q); qs.push(q); }
+    while (qs.length < QUIZ_LEN && tries++ < 600) {
+      const k = pick(kinds);
+      if ((used[k] || 0) >= cap && tries < 400) continue;
+      const q = gens[k]();
+      if (q && !seen.has(q.q)) { seen.add(q.q); qs.push(q); used[k] = (used[k] || 0) + 1; }
     }
     Object.assign(quiz, { qs, i: 0, score: 0, answered: false });
     drawQuiz();
   }
   function drawQuiz() {
-    const box = $("#quiz");
+    $("#quiz").innerHTML = `<div class="card quiz-card" id="quizBox"></div>`;
+    const box = $("#quizBox");
+    const sid = quiz.scope;
     if (quiz.i >= quiz.qs.length) {
       const n = quiz.qs.length, sc = quiz.score;
       const msg = sc === n ? "Perfect! True Blue." : sc >= n * 0.7 ? "Great knowledge!" : sc >= n * 0.4 ? "Not bad – keep learning." : "Time to study the squads!";
-      box.innerHTML = `<div class="quiz-score"><div class="big">${sc}/${n}</div><p>${msg}</p>
-        <button class="btn" id="quizAgain">Play again</button><a class="btn ghost" href="#/squad">Study the squads</a></div>`;
-      $("#quizAgain").onclick = startQuiz;
+      box.innerHTML = `<div class="quiz-score"><div class="big">${sc}/${n}</div>
+        <p class="result-split"><span class="ok">✓ ${sc} correct</span><span class="bad">✗ ${n - sc} wrong</span></p><p>${msg}</p>
+        <button class="btn" id="quizAgain">Play again</button>
+        ${sid ? `<a class="btn ghost" href="#/quiz/${sid}/drag">Drag the players</a><a class="btn ghost" href="#/squad/${sid}">Back to squad</a>`
+              : `<a class="btn ghost" href="#/squad">Study the squads</a>`}</div>`;
+      $("#quizAgain").onclick = () => startQuiz(sid);
       return;
     }
     const q = quiz.qs[quiz.i];
     box.innerHTML = `
-      <div class="quiz-progress"><span>Question ${quiz.i + 1} of ${quiz.qs.length}</span><span>Score: ${quiz.score}</span></div>
+      <div class="quiz-progress"><span>Question ${quiz.i + 1} of ${quiz.qs.length}</span><span>✓ ${quiz.score} · ✗ ${quiz.i - quiz.score}</span></div>
       <div class="quiz-bar"><i style="width:${(quiz.i / quiz.qs.length) * 100}%"></i></div>
       ${q.photo ? `<div class="quiz-photo"><img src="${esc(q.photo)}" alt="Mystery player"></div>` : ""}
       <p class="quiz-q">${esc(q.q)}</p>
@@ -590,8 +747,255 @@
     });
     $("#quizFb").innerHTML = `${ok ? "✅ Correct!" : "❌ Not quite."} ${q.explain}
       <div><button class="btn" id="quizNext">${quiz.i + 1 < quiz.qs.length ? "Next question" : "See score"}</button>
-      <a class="btn ghost" href="#/squad/${q.season}">View ${seasonLabelFromId(q.season)}</a></div>`;
+      ${quiz.scope ? "" : `<a class="btn ghost" href="#/squad/${q.season}">View ${seasonLabelFromId(q.season)}</a>`}</div>`;
     $("#quizNext").onclick = () => { quiz.i++; drawQuiz(); };
+  }
+
+  // ---------- drag quiz ----------
+  // Every name shown on the pitch (up to 3 per position) goes into a shuffled list.
+  // A drop is right when the position has the same role (e.g. any CB spot for a centre-back) and still has room.
+  // A wrong drop counts as a mistake and the player goes back to the list to try again.
+  const drag = { sid: null, targets: [], items: [], wrong: 0, firstTry: 0, placed: 0, sel: null };
+
+  function dragItems(sid) {
+    const s = CFC.seasons[sid];
+    const out = [];
+    (CFC.formations[s.formation] || []).forEach((t) => {
+      (s.lineup[t.slot] || []).slice(0, MAX_PER_SLOT).forEach((e, depth) => out.push({ e, role: t.role, slot: t.slot, depth }));
+    });
+    return out;
+  }
+  function startDrag(sid) {
+    const s = CFC.seasons[sid];
+    const tpl = CFC.formations[s.formation] || [];
+    const targets = tpl
+      .map((t) => ({ t, cap: Math.min((s.lineup[t.slot] || []).length, MAX_PER_SLOT), placed: [] }))
+      .filter((x) => x.cap > 0);
+    const items = shuffle(dragItems(sid)).map((x, k) => ({ ...x, k, tries: 0, done: false }));
+    Object.assign(drag, { sid, targets, items, wrong: 0, firstTry: 0, placed: 0, sel: null });
+    drawDrag();
+  }
+
+  function dragSlotHTML(tg, i) {
+    const placed = tg.placed.slice().sort((a, b) => a.depth - b.depth);
+    const names = placed.map((it) =>
+      `<li><span class="pname ${it.depth === 0 ? "starter" : "backup"}"><span class="no${it.e.no == null ? " unk" : ""}">${fmt(it.e.no)}</span>${esc(player(it.e.p).short)}</span></li>`).join("");
+    const holes = Array.from({ length: tg.cap - placed.length }, () => `<li><span class="ph"></span></li>`).join("");
+    return `<span class="role-tag big">${tg.t.role}</span><ul class="names">${names}${holes}</ul>`;
+  }
+  function chipHTML(it) {
+    return `<button type="button" class="chip-p" data-k="${it.k}"><span class="no${it.e.no == null ? " unk" : ""}">${fmt(it.e.no)}</span>${esc(player(it.e.p).short)}</button>`;
+  }
+
+  function drawDrag() {
+    const s = CFC.seasons[drag.sid];
+    const lines = $("#pitch .pitch-lines").outerHTML;
+    $("#quiz").innerHTML = `
+      <div class="drag-head">
+        <div class="drag-stats">
+          <span>Placed <b id="dPlaced">0</b>/${drag.items.length}</span>
+          <span class="ok">✓ <b id="dOk">0</b></span>
+          <span class="bad">✗ <b id="dBad">0</b></span>
+        </div>
+        <a class="btn ghost small" href="#/quiz/${drag.sid}">Modes</a>
+      </div>
+      <div class="drag-layout">
+        <div class="pitch-col">
+          <div class="pitch drag-pitch">${lines}<div class="center-circle" aria-hidden="true"></div>
+            <div class="slots">${drag.targets.map((tg, i) =>
+              `<div class="slot dslot" data-i="${i}" style="left:${tg.t.x}%;top:${tg.t.y}%">${dragSlotHTML(tg, i)}</div>`).join("")}</div>
+          </div>
+          <p class="hint">${HOVER ? "Drag a name onto his position" : "Drag a name onto his position"} · or tap a name, then tap the position.</p>
+        </div>
+        <aside class="drag-pool">
+          <h2 class="card-title">Players <small id="dLeft">${drag.items.length} left</small></h2>
+          <div class="pool" id="dragPool">${drag.items.map(chipHTML).join("")}</div>
+        </aside>
+      </div>
+      <div id="dragResult"></div>
+      <div class="drag-toast" id="dragToast" hidden></div>`;
+    bindDrag();
+  }
+
+  function dragStats() {
+    $("#dPlaced").textContent = drag.placed;
+    $("#dOk").textContent = drag.placed;
+    $("#dBad").textContent = drag.wrong;
+    $("#dLeft").textContent = `${drag.items.length - drag.placed} left`;
+  }
+  let toastTimer = null;
+  function toast(msg, kind) {
+    const t = $("#dragToast");
+    if (!t) return;
+    t.textContent = msg; t.className = `drag-toast ${kind}`; t.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => (t.hidden = true), 1400);
+  }
+  function flash(el, cls) {
+    el.classList.remove("flash-ok", "flash-bad"); void el.offsetWidth; el.classList.add(cls);
+  }
+
+  // Returns true when the player was placed.
+  function dropOn(it, i) {
+    const tg = drag.targets[i];
+    const slotEl = document.querySelector(`.dslot[data-i="${i}"]`);
+    const chip = document.querySelector(`.chip-p[data-k="${it.k}"]`);
+    const name = player(it.e.p).short;
+    if (tg.t.role === it.role && tg.placed.length >= tg.cap) {
+      toast(`That ${tg.t.role} spot is full – try the other one`, "info");
+      return false;
+    }
+    if (tg.t.role !== it.role) {
+      it.tries++; drag.wrong++;
+      flash(slotEl, "flash-bad");
+      if (chip) flash(chip, "shake");
+      toast(`✗ ${name} is not a ${tg.t.role}`, "bad");
+      if (navigator.vibrate) navigator.vibrate(60);
+      dragStats();
+      return false;
+    }
+    tg.placed.push(it); it.done = true; drag.placed++;
+    if (it.tries === 0) drag.firstTry++;
+    slotEl.innerHTML = dragSlotHTML(tg, i);
+    flash(slotEl, "flash-ok");
+    if (chip) chip.remove();
+    toast(`✓ ${name} – ${ROLE_NAME[it.role] || it.role}`, "ok");
+    dragStats();
+    if (drag.placed === drag.items.length) setTimeout(finishDrag, 500);
+    return true;
+  }
+
+  function selectChip(chip) {
+    document.querySelectorAll(".chip-p.sel").forEach((c) => c !== chip && c.classList.remove("sel"));
+    const on = chip && !chip.classList.contains("sel");
+    if (chip) chip.classList.toggle("sel", on);
+    drag.sel = on ? +chip.dataset.k : null;
+    document.querySelector(".drag-pitch").classList.toggle("picking", drag.sel !== null);
+  }
+
+  function bindDrag() {
+    const pool = $("#dragPool");
+    const pitch = document.querySelector(".drag-pitch");
+    let st = null;
+
+    const slotAt = (x, y) => { const el = document.elementFromPoint(x, y); return el && el.closest(".dslot"); };
+    const setOver = (el) => {
+      document.querySelectorAll(".dslot.over").forEach((d) => d !== el && d.classList.remove("over"));
+      if (el) el.classList.add("over");
+    };
+
+    function onMove(ev) {
+      if (!st || ev.pointerId !== st.id) return;
+      st.x = ev.clientX; st.y = ev.clientY;
+      if (!st.ghost) {
+        if (Math.hypot(st.x - st.x0, st.y - st.y0) < 6) return;
+        const r = st.chip.getBoundingClientRect();
+        st.dx = st.x0 - r.left; st.dy = st.y0 - r.top;
+        st.ghost = st.chip.cloneNode(true);
+        st.ghost.classList.add("ghost"); st.ghost.classList.remove("sel");
+        document.body.appendChild(st.ghost);
+        st.chip.classList.add("dragging");
+        selectChip(null);
+        st.scroller = setInterval(() => {
+          const edge = 70;
+          if (st.y < edge) window.scrollBy(0, -10);
+          else if (st.y > innerHeight - edge && !pool.contains(document.elementFromPoint(st.x, st.y))) window.scrollBy(0, 10);
+        }, 16);
+      }
+      ev.preventDefault();
+      st.ghost.style.transform = `translate(${st.x - st.dx}px, ${st.y - st.dy}px)`;
+      setOver(slotAt(st.x, st.y));
+    }
+    function end(ev, cancel) {
+      if (!st || ev.pointerId !== st.id) return;
+      const s0 = st; st = null;
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("pointercancel", onCancel);
+      clearInterval(s0.scroller);
+      setOver(null);
+      if (!s0.ghost) { if (!cancel) selectChip(s0.chip); return; }
+      const it = drag.items[+s0.chip.dataset.k];
+      const target = cancel ? null : slotAt(s0.x, s0.y);
+      const ok = target ? dropOn(it, +target.dataset.i) : false;
+      s0.chip.classList.remove("dragging");
+      if (ok) { s0.ghost.remove(); return; }
+      // fly back to the list
+      const r = s0.chip.isConnected ? s0.chip.getBoundingClientRect() : null;
+      s0.ghost.classList.add("back");
+      if (r) s0.ghost.style.transform = `translate(${r.left}px, ${r.top}px)`;
+      setTimeout(() => s0.ghost.remove(), 260);
+    }
+    const onUp = (ev) => end(ev, false);
+    const onCancel = (ev) => end(ev, true);
+
+    pool.addEventListener("pointerdown", (ev) => {
+      const chip = ev.target.closest(".chip-p");
+      if (!chip || st || (ev.pointerType === "mouse" && ev.button !== 0)) return;
+      ev.preventDefault();
+      st = { id: ev.pointerId, chip, x0: ev.clientX, y0: ev.clientY, x: ev.clientX, y: ev.clientY, ghost: null };
+      window.addEventListener("pointermove", onMove, { passive: false });
+      window.addEventListener("pointerup", onUp);
+      window.addEventListener("pointercancel", onCancel);
+    });
+    pool.addEventListener("keydown", (ev) => {
+      const chip = ev.target.closest(".chip-p");
+      if (chip && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); selectChip(chip); }
+    });
+    // Tap mode: tap a name, then tap a position.
+    pitch.addEventListener("click", (ev) => {
+      const slot = ev.target.closest(".dslot");
+      if (!slot || drag.sel === null) return;
+      const k = drag.sel;
+      if (dropOn(drag.items[k], +slot.dataset.i)) selectChip(null);
+    });
+  }
+
+  function finishDrag() {
+    const s = CFC.seasons[drag.sid];
+    const n = drag.items.length, ok = drag.firstTry, bad = drag.wrong;
+    const pct = Math.round((ok / n) * 100);
+    const msg = bad === 0 ? "Perfect! You know this squad inside out." : pct >= 80 ? "Great job!" : pct >= 50 ? "Not bad – keep studying." : "Time to study this squad!";
+    const missed = drag.items.filter((it) => it.tries > 0).sort((a, b) => b.tries - a.tries);
+    $(".drag-pool").hidden = true;
+    $("#dragResult").innerHTML = `
+      <div class="card quiz-card drag-result">
+        <div class="quiz-score">
+          <div class="big">${ok}/${n}</div>
+          <p class="result-split"><span class="ok">✓ ${ok} right first time</span><span class="bad">✗ ${bad} wrong move${bad === 1 ? "" : "s"}</span></p>
+          <p>${msg}</p>
+        </div>
+        ${missed.length ? `<h3 class="missed-title">Players you got wrong</h3><ul class="missed">${missed.map((it) =>
+          `<li><b>${esc(player(it.e.p).name)}</b> · ${esc(ROLE_NAME[it.role] || it.role)} <span class="bad">✗ ${it.tries}</span></li>`).join("")}</ul>` : ""}
+        <div class="quiz-score">
+          <button class="btn" id="dragAgain">Play again</button>
+          <a class="btn ghost" href="#/quiz/${drag.sid}/mc">Multiple choice</a>
+          <a class="btn ghost" href="#/squad/${drag.sid}">Back to squad</a>
+        </div>
+      </div>`;
+    $("#dragAgain").onclick = () => startDrag(drag.sid);
+    $("#dragResult").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  // ---------- installable app (PWA) ----------
+  let installEvt = null;
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault(); installEvt = e;
+    const b = $("#installBtn"); if (b) b.hidden = false;
+  });
+  window.addEventListener("appinstalled", () => { installEvt = null; const b = $("#installBtn"); if (b) b.hidden = true; });
+  function initInstall() {
+    const b = $("#installBtn");
+    if (!b) return;
+    b.addEventListener("click", async () => {
+      if (!installEvt) return;
+      installEvt.prompt();
+      await installEvt.userChoice.catch(() => null);
+      installEvt = null; b.hidden = true;
+    });
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+      navigator.serviceWorker.register("sw.js").catch((err) => console.warn("Service worker not registered", err));
+    }
   }
 
   // ---------- boot ----------
@@ -600,6 +1004,7 @@
     buildIndex();
     if (!AVAILABLE.length) { $("#app").innerHTML = "<p>No season data found.</p>"; return; }
     initSeasonControls();
+    initInstall();
     window.addEventListener("hashchange", route);
     route();
   }
